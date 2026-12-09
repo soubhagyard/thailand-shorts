@@ -1,5 +1,5 @@
 // Bump CACHE whenever any file changes, or phones keep the old version.
-const CACHE = "thailand-shorts-v4";
+const CACHE = "thailand-shorts-v8";
 const FILES = ["./", "./index.html", "./manifest.json", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png"];
 
 self.addEventListener("install", (e) => {

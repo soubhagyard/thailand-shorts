@@ -14,10 +14,10 @@
 <link rel="icon" href="icon-192.png">
 <style>
 :root{
-  --bg:#ffffff;--card:#f4f4f1;--line:#e4e4df;--text:#141414;--mut:#6f6f6a;--sub:#3d3d3a;
-  --lime:#c6ff00;--acc:#4f7a00;
+  --bg:#ffffff;--card:#f4f4f1;--line:#e4e4df;--text:#141414;--mut:#6f6f6a;--sub:#3d3d3a;--ink:#141414;
+  --filmed:#F5C400;--filmed-d:#B88F00;--posted:#F07D00;--posted-d:#B85A00;--must:#D42B2B;--good:#2E8B3E;
   --bangkok:#D9730D;--phuket:#1F6FD1;--krabi:#2E8B3E;--lanta:#7A5AF0;
-  --india:#D46A00;--prices:#0E8F80;--mistakes:#D23A3A;--other:#6b6b66;
+  --india:#D46A00;--prices:#0E8F80;--worth:#A8327E;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
@@ -32,18 +32,20 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .day .dw{font-size:11px;color:var(--mut)}
 .day .dn{font-size:16px;font-weight:600}
 .day .dd{display:block;height:5px;margin-top:3px}
-.day .dd i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc)}
-.day.sel{background:var(--lime);color:#0b0b0b}
-.day.sel .dw{color:#0b0b0b}
-.day.sel .dd i{background:#0b0b0b}
+.day .dd i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--posted)}
+.day.sel{background:var(--ink);color:#fff}
+.day.sel .dw{color:#d8d8d4}
+.day.sel .dd i{background:#fff}
 .city{font-size:24px;font-weight:600;margin:0}
 .sub{margin:2px 0 14px}
 /* up next */
-.next{border:1.5px solid var(--acc);background:#fafdf0;border-radius:14px;padding:14px;margin-bottom:18px}
-.next .lbl{color:var(--acc);font-size:12px;font-weight:600;letter-spacing:.02em}
+.next{border:1.5px solid var(--ink);background:#fbfbf9;border-radius:14px;padding:14px;margin-bottom:18px}
+.next .lbl{color:var(--ink);font-size:12px;font-weight:700;letter-spacing:.04em}
 .next h2{font-size:19px;margin:4px 0 4px;font-weight:600}
 .next ul{margin:8px 0 0;padding-left:18px;color:var(--sub);font-size:14px}
-.big{display:block;width:100%;background:var(--lime);color:#0b0b0b;border-radius:11px;padding:12px;font-weight:700;font-size:16px;margin-top:12px;text-align:center}
+.big{display:block;width:100%;background:var(--ink);color:#fff;border-radius:11px;padding:12px;font-weight:700;font-size:16px;margin-top:12px;text-align:center}
+.big.fy{background:var(--filmed);color:#141414}
+.big.fo{background:var(--posted);color:#141414}
 .ghost{display:block;width:100%;background:#fff;border:1px solid #cfcfca;border-radius:11px;padding:11px;text-align:center;margin-top:8px;color:var(--sub)}
 .tag{font-size:12px;font-weight:600}
 /* rows */
@@ -52,10 +54,10 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .row .txt{flex:1;min-width:0}
 .row .t{font-size:15px}
 .row .ch{color:var(--mut);font-size:20px}
-.st{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);background:#fff;flex-shrink:0;position:relative}
-.st.s1{background:linear-gradient(90deg,var(--lime) 50%,transparent 50%)}
-.st.s2{background:var(--lime)}
-.st.s2::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #0b0b0b;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.st{width:26px;height:26px;border-radius:50%;border:2px solid #a9a9a3;background:#fff;flex-shrink:0;position:relative}
+.st.s1{background:var(--filmed);border-color:var(--filmed-d)}
+.st.s2{background:var(--posted);border-color:var(--posted-d)}
+.st.s2::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
 .legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:14px 0 0;flex-wrap:wrap}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend .st{width:14px;height:14px;border-width:1.5px}
@@ -65,28 +67,62 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 .detail h2{font-size:21px;margin:6px 0 4px;font-weight:600}
 .h{font-size:12px;color:var(--mut);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em}
 .chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
-.box{width:20px;height:20px;border:1.5px solid #9a9a94;background:#fff;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#0b0b0b;font-size:14px;font-weight:700}
-.chk.on .box{background:var(--lime);border-color:var(--acc)}
+.box{width:20px;height:20px;border:1.5px solid #9a9a94;background:#fff;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px;font-weight:700}
+.chk.on .box{background:var(--ink);border-color:var(--ink)}
 .chk.on .lt{color:var(--mut);text-decoration:line-through}
 .para{color:var(--sub);font-size:14px}
 textarea{width:100%;min-height:80px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
 .btns{display:flex;gap:8px;margin-top:16px}
 .btns button{flex:1;margin-top:0}
-.done{background:#fafdf0;border:1.5px solid var(--acc);color:var(--acc)}
+.done.d1{background:#fff8d6;border:1.5px solid var(--filmed-d);color:#7a5f00}
+.done.d2{background:#ffeedd;border:1.5px solid var(--posted-d);color:#8a4300}
 /* checklist */
 .prog{background:var(--card);padding:10px 12px;margin-bottom:8px;border-left:4px solid}
 .prog .top{display:flex;justify-content:space-between;font-size:14px}
 .bar{height:6px;background:#e4e4df;border-radius:3px;overflow:hidden;margin-top:6px}
 .bar i{display:block;height:100%}
 .note{font-size:13px;margin-top:8px;min-height:18px}
-.ok{color:var(--acc)}.acc{color:var(--acc)}.star{color:#B8860B}.err{color:var(--mistakes)}
-.link{color:var(--acc);font-size:14px;padding:8px 0;display:inline-block;margin-right:18px}
+.ok{color:var(--good)}.must,.star{color:var(--must)}.err{color:var(--must)}
+.link{color:var(--ink);font-size:14px;padding:8px 0;display:inline-block;margin-right:18px;text-decoration:underline}
+.reset{display:block;width:100%;border:1.5px solid var(--must);color:var(--must);background:#fff;border-radius:11px;padding:11px;text-align:center;margin-top:8px}
+.reset.arm{background:var(--must);color:#fff}
 /* nav */
 nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px)}
 nav button{flex:0 1 180px;text-align:center;color:var(--mut);font-size:12px;padding:4px 0}
 nav button svg{display:block;margin:0 auto 2px;width:24px;height:24px}
-nav button.on{color:var(--acc)}
+nav button.on{color:var(--ink);font-weight:600}
 .empty{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px}
+
+/* steps */
+.prog-s{font-size:13px;color:var(--mut);margin:4px 0 12px}
+.stp{border:1px solid var(--line);border-radius:12px;margin-bottom:8px;background:#fff;overflow:hidden}
+.stp.done{background:#f7f7f4}
+.stp-h{display:flex;align-items:center;gap:10px;padding:11px 12px;width:100%;text-align:left}
+.stp-n{width:24px;height:24px;border-radius:50%;background:var(--card);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.stp.done .stp-n{background:var(--ink);color:#fff}
+.stp-t{flex:1;min-width:0}
+.stp-t .tt{font-weight:600;font-size:15px}
+.stp.done .tt{color:var(--mut);text-decoration:line-through}
+.stp-t .bds{margin-top:4px;display:flex;flex-wrap:wrap;gap:4px;align-items:flex-start}
+.bd{font-size:11px;font-weight:600;padding:2px 7px;border-radius:7px;border:1px solid #cfcfca;color:var(--sub);white-space:nowrap}
+.bd.bsp{background:var(--must);border-color:var(--must);color:#fff}
+.bd.bv{border-color:#1F6FD1;color:#1F6FD1}
+.bd.bh{border-color:#7A5AF0;color:#7A5AF0}
+.bd.blt{background:var(--card)}
+.stp-c{font-size:18px;color:var(--mut);transition:transform .15s}
+.stp.open .stp-c{transform:rotate(90deg)}
+.stp-b{display:none;padding:0 12px 12px 46px}
+.stp.open .stp-b{display:block}
+.tip{font-size:13px;color:var(--mut);margin:0 0 8px}
+.say{background:#fff4f4;border-left:3px solid var(--must);padding:9px 11px;font-size:16px;line-height:1.45;margin:6px 0}
+.say.vo{background:#f4f6ff;border-color:#1F6FD1;font-size:14px}
+.pts{margin:6px 0 0;padding-left:20px;font-size:14px}
+.pts li{margin-bottom:4px}
+.stp-done{margin-top:10px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--ink);border-radius:9px;padding:7px 12px}
+.stp.done .stp-done{background:var(--ink);color:#fff}
+.quote{font-size:15px;margin:8px 0 4px;color:var(--text)}
+.glink{display:inline-block;font-size:14px;color:var(--ink);text-decoration:underline;padding:6px 0}
+.gcard{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:16px;text-align:left;font-weight:600}
 </style>
 </head>
 <body>
@@ -94,6 +130,7 @@ nav button.on{color:var(--acc)}
 <main id="shoot"></main>
 <main id="detail" class="hidden"></main>
 <main id="check" class="hidden"></main>
+<main id="guide" class="hidden"></main>
 
 <nav>
   <button id="nav-shoot" class="on" aria-label="Shoot">
@@ -104,14 +141,13 @@ nav button.on{color:var(--acc)}
 
 <script>
 "use strict";
-var VERSION = "4";
+var VERSION = "8";
 var KEY = "thailand-shorts-state";
 
 var SERIES = {
-  india:    {name:"Found India",           color:"var(--india)"},
-  prices:   {name:"Real prices in ₹", color:"var(--prices)"},
-  mistakes: {name:"Mistakes Indians make", color:"var(--mistakes)"},
-  other:    {name:"Cinematic + other",     color:"var(--other)"}
+  india:  {name:"Found India",      color:"var(--india)",  long:"L1 \u00b7 I went looking for India in Thailand"},
+  worth:  {name:"Worth it?",        color:"var(--worth)",  long:"L2 \u00b7 What was worth it (Phuket vs Krabi vs Lanta)"},
+  prices: {name:"Real prices in \u20b9", color:"var(--prices)", long:"L3 \u00b7 12 days: what 4 Indians spent"}
 };
 var CITY = {
   Bangkok:{color:"var(--bangkok)"}, Phuket:{color:"var(--phuket)"},
@@ -202,8 +238,25 @@ var SHORTS = [
   "prep": "Learn what Suvarna + bhumi means. The sculpture may be in departures only; if you can't reach it, use signage + explainer.",
   "series": "india",
   "sub": "Found India #1",
-  "feeds": "#17 India in Thailand",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Bangkok ke airport ka naam Sanskrit mein hai.",
+  "vo": "Suvarnabhumi. Suvarna matlab sona, bhumi matlab zameen: golden land. Aur andar Samudra Manthan ka bada sculpture hai, devas aur asuras amrit ke liye sagar math rahe hain. Thailand utarte hi India mil gaya. (Sculpture wali line sirf tab, agar shot mila.)",
+  "close": "Is series ka naam hai Found India. Thailand mein India kahan kahan hai, chalo dhoondhte hain.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 2,
@@ -218,10 +271,17 @@ var SHORTS = [
    "You to camera"
   ],
   "prep": "Shoulders and knees covered.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #1",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Ye Buddha kitna bada hai, dekho.",
+  "vo": "Wat Paknam, Bangkok ka Thonburi side. Yahan tak ___ se aaye, ___ minute lage. Entry ___.",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 3,
@@ -238,8 +298,25 @@ var SHORTS = [
   "prep": "Verify the Aruna name origin before posting. Shoulders and knees covered.",
   "series": "india",
   "sub": "Found India #2",
-  "feeds": "#17 India in Thailand; #18 Hindu gods",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Is mandir ka naam ek Hindu devta pe hai.",
+  "vo": "Wat Arun, Temple of Dawn. Naam Aruna se aaya maana jaata hai, Surya ke saarthi, subah ke devta (verify). Aur gate pe khade ye guards? Ramayana ke Ravana. Yahan unhe Thotsakan kehte hain.",
+  "close": "Found India number 2. Next: Bangkok ke beech mein Brahma ji.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 4,
@@ -256,8 +333,25 @@ var SHORTS = [
   "prep": "Don't block worshippers. Short clips only.",
   "series": "india",
   "sub": "Found India #3",
-  "feeds": "#18 Hindu gods in Bangkok",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Bangkok ke sabse busy chauraahe pe log Brahma ji ki pooja karte hain.",
+  "vo": "Ye Erawan Shrine hai. Chaar mukh wale Brahma, Thai mein Phra Phrom. Log phool chadhate hain, aur mannat poori hone pe kuch log yahan dance karwate hain.",
+  "close": "India mein Brahma ji ke mandir gine-chune hain. Yahan roz hazaaron log aate hain.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 5,
@@ -271,10 +365,17 @@ var SHORTS = [
    "Sunset timelapse"
   ],
   "prep": "Open 5am–8pm, free. The Thonburi-side viewpoint faces Wat Arun. Small tripod.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #2",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Ek adhoora metro bridge, jo ab park ban gaya.",
+  "vo": "Chao Phraya Sky Park. Kabhi poora na hua skytrain project, ab free park hai, subah 5 se raat 8 tak. Aur sunset pe saamne Wat Arun.",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 6,
@@ -289,9 +390,26 @@ var SHORTS = [
   ],
   "prep": "Phone strap on; watch your belongings.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost; #8 Bangkok in 3 days",
-  "star": true
+  "sub": "Real prices #1",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Khao San Road pe ₹___ mein kya milta hai?",
+  "vo": "Bangkok ki backpacker street. Pad thai ₹___, drink ₹___, foot massage ₹___. (Prices screen pe text mein bhi daalna.)",
+  "close": "Aaj raat ka total: ₹___, 4 logon ka.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 7,
@@ -307,9 +425,16 @@ var SHORTS = [
   ],
   "prep": "Note the THB → ₹ rate you actually paid.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost breakdown",
-  "star": false
+  "sub": "Real prices #2",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "Thailand ke 7-Eleven ka ye haul, total ₹___.",
+  "vo": "Har item ka price screen pe. Sabse best laga ___, sabse bekaar ___.",
+  "close": "Total ₹___. India se sasta ya mehenga? Comment karo.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 8,
@@ -326,9 +451,26 @@ var SHORTS = [
   ],
   "prep": "Sat/Sun only, 9am–6pm: today is your last chance. Go at 9. Carry the budget in cash.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost breakdown",
-  "star": true
+  "sub": "Real prices #3",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "₹2,000 lekar duniya ke sabse bade weekend market mein.",
+  "vo": "Chatuchak, sirf Saturday-Sunday khulta hai. Hazaaron stalls. Ye liya ₹___ mein, ye ₹___ mein. Bargaining tip: ___.",
+  "close": "₹2,000 mein ye sab. Kitna bacha: ₹___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 9,
@@ -345,8 +487,25 @@ var SHORTS = [
   "prep": "Shoulders and knees covered.",
   "series": "india",
   "sub": "Found India #4",
-  "feeds": "#17 India in Thailand; #19 Ramakien",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Is mandir ki deewar pe poori Ramayana patthar mein khudi hai.",
+  "vo": "Wat Pho ke main hall ke chaaron taraf 152 marble panels. Thai Ramayana, jise Ramakien kehte hain. Ye Hanuman hain, aur ye Thotsakan, yaani Ravana.",
+  "close": "Found India number 4. Kahani wahi, naam alag.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 10,
@@ -360,9 +519,16 @@ var SHORTS = [
   ],
   "prep": "Ask before filming inside. Don't film other customers.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost; #8 Bangkok in 3 days",
-  "star": false
+  "sub": "Real prices #4",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "Wat Pho ki Thai massage, price ₹___.",
+  "vo": "Ek ghante ka ___ baht, yaani ₹___. Experience: ___.",
+  "close": "Itne mein worth it? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 11,
@@ -378,8 +544,25 @@ var SHORTS = [
   "prep": "Ask before filming inside the shrines. The Court Brahmins descend from priests from Rameswaram (per Devasathan sources); check your wording.",
   "series": "india",
   "sub": "Found India #5",
-  "feeds": "#17 India in Thailand; #18 Hindu gods",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Thailand ke royal Brahmin. Unke purvaj Tamil Nadu se aaye the.",
+  "vo": "Ye Giant Swing hai. Kabhi yahan Shiva ke liye Brahmin swing ceremony hoti thi. Saamne Devasathan, Thailand ka official Hindu mandir. Yahan ke court Brahmin Rameswaram ke pujariyon ke vansh se maane jaate hain.",
+  "close": "Bangkok ke beech mein Rameswaram ka connection. Found India number 5.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 12,
@@ -393,10 +576,17 @@ var SHORTS = [
    "Grab price on screen"
   ],
   "prep": "Check the Grab fare first as the benchmark.",
-  "series": "mistakes",
-  "sub": "Mistakes Indians make #1",
-  "feeds": "#9 Scams",
-  "star": false
+  "series": "prices",
+  "sub": "Real prices #5",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "Tuk-tuk wale ne ₹___ bola. Grab pe kitna?",
+  "vo": "Same route. Tuk-tuk: ₹___. Grab: ₹___.",
+  "close": "Difference ₹___. Pehle Grab check karo, phir bargain.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 13,
@@ -411,16 +601,23 @@ var SHORTS = [
   ],
   "prep": "Skip if you're running late: lowest-value stop today.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost breakdown",
-  "star": false
+  "sub": "Real prices #6",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "ICONSIAM. Andar cheezein kitne ki hain?",
+  "vo": "Coffee ₹___, lunch ₹___, ___ ₹___.",
+  "close": "Window shopping free hai. Baaki: ₹___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 14,
   "d": "2026-12-13",
   "city": "Bangkok",
   "spot": "Asiatique + dinner cruise",
-  "hook": "Dinner cruise: worth the ₹?",
+  "hook": "Bangkok dinner cruise: worth it or not?",
   "shots": [
    "Boarding",
    "Food",
@@ -428,10 +625,27 @@ var SHORTS = [
    "Price on screen"
   ],
   "prep": "Check which pier your cruise leaves from.",
-  "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost; #8 Bangkok in 3 days",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #3",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "₹___ ka dinner cruise. Paisa vasool?",
+  "vo": "___ pier se boarding, buffet, raat ka Bangkok river se. Khaana ___, view ___.",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 15,
@@ -448,25 +662,59 @@ var SHORTS = [
   "prep": "Go here first; with the Ancient City it's a 9am–7pm day.",
   "series": "india",
   "sub": "Found India #6",
-  "feeds": "#17 India in Thailand; #18 Hindu gods",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Teen sir wala haathi. Ye Indra ka Airavata hai.",
+  "vo": "Erawan Museum, Bangkok ke bahar Samut Prakan mein. Upar teen sir wala haathi, Airavata, Indra ka vaahan, jise Thai log Erawan kehte hain. Iske neeche aur andar ek poora museum hai.",
+  "close": "Found India number 6. Indra ka haathi, Thailand mein.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 16,
   "d": "2026-12-14",
   "city": "Bangkok",
   "spot": "Ancient City (Muang Boran)",
-  "hook": "All of Thailand in one park",
+  "hook": "Ancient City: worth a whole day?",
   "shots": [
    "Bike / cart POV",
    "3–4 replica landmarks",
    "Wide establishing shots"
   ],
   "prep": "Rent a bike or cart: it's huge. Little shade: hat + water.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #4",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Poora Thailand ek park mein. Ek din mein ho jaayega?",
+  "vo": "Muang Boran, Ancient City. Thailand ke famous mandiron aur mahalon ke replicas, ek bahut bade open-air park mein. Bike ya cart lena padega.",
+  "close": "Worth a whole day? ___, kyunki ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 17,
@@ -481,9 +729,16 @@ var SHORTS = [
   ],
   "prep": "Phone strap; keep it short.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#1 Cost; #8 Bangkok in 3 days",
-  "star": false
+  "sub": "Real prices #7",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "Bangkok ki ek raat ka kharcha.",
+  "vo": "Entry ₹___, drinks ₹___, cab ₹___.",
+  "close": "Ek raat: ₹___ per person.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 18,
@@ -497,10 +752,17 @@ var SHORTS = [
    "Skyline over the lake"
   ],
   "prep": "Verify the lizards are still there. Don't approach them.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #5",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Bangkok ke beech ek park, aur isme bade bade lizards ghoomte hain.",
+  "vo": "Lumphini Park. Subah joggers, aur paani ke paas monitor lizards (verify ki dikhe).",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 19,
@@ -515,9 +777,20 @@ var SHORTS = [
   ],
   "prep": "Have the daily ₹ totals ready.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#8 Bangkok in 3 days",
-  "star": true
+  "sub": "Real prices #8",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Bangkok mein 3 din, 4 log. Total kharcha?",
+  "vo": "Hotel ₹___, khaana ₹___, ghoomna ₹___, shopping ₹___.",
+  "close": "Per person: ₹___. Poora breakdown long video mein.",
+  "long": true,
+  "sitdown": true,
+  "walk": [
+   "Bangkok ke 3 din ek line mein",
+   "Sabse mehenga kya pada, sabse sasta kya",
+   "Agli baar kya alag karoge"
+  ],
+  "hb": null
  },
  {
   "id": 20,
@@ -531,17 +804,34 @@ var SHORTS = [
    "No talking, music only"
   ],
   "prep": "Go around golden hour.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #6",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Phuket ka ye hissa beach nahi, colour hai.",
+  "vo": "(Music only. Text: Phuket Old Town, golden hour.)",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 21,
   "d": "2026-12-16",
   "city": "Phuket",
   "spot": "Similan tour: speedboat + water",
-  "hook": "Similan water in 30 seconds",
+  "hook": "Similan water in 30 seconds: worth the early start?",
   "shots": [
    "Speedboat POV",
    "Top-down water clarity from the deck",
@@ -549,10 +839,27 @@ var SHORTS = [
    "Beach wide"
   ],
   "prep": "Waterproof phone pouch. Check the park fee is in the tour price.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#5 Similan",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #7",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Subah ___ baje uthe. Sirf is paani ke liye.",
+  "vo": "Similan Islands. Phuket se speedboat, ___ ghante. Paani itna saaf ki ___.",
+  "close": "Worth the early start? ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 22,
@@ -567,9 +874,26 @@ var SHORTS = [
   ],
   "prep": "Keep the booking receipt.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#5 Similan",
-  "star": true
+  "sub": "Real prices #9",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Similan day trip ka asli kharcha.",
+  "vo": "Tour ₹___ per person. Included: ___. Extra: ___.",
+  "close": "Per person total ₹___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 23,
@@ -583,10 +907,17 @@ var SHORTS = [
    "Honest reaction"
   ],
   "prep": "Ask a friend to film you.",
-  "series": "other",
-  "sub": "First-timer",
-  "feeds": "#13 Snorkel/scuba",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #8",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Pehli baar snorkelling. Bina edit ke.",
+  "vo": "(Raw reaction. Minimal voice-over.)",
+  "close": "Worth it for a first-timer? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 24,
@@ -600,10 +931,17 @@ var SHORTS = [
    "360 pan"
   ],
   "prep": "Depends on the tour stopping there.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#5 Similan",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #9",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Ye wo view hai jiske liye sab chadhte hain.",
+  "vo": "Chadhai ___ minute. Upar se ___.",
+  "close": "Worth the climb? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 25,
@@ -619,10 +957,27 @@ var SHORTS = [
    "First ride"
   ],
   "prep": "Verify licence/IDP and insurance rules before going.",
-  "series": "mistakes",
-  "sub": "Mistakes Indians make #2",
-  "feeds": "#14 Scooter",
-  "star": true
+  "series": "prices",
+  "sub": "Real prices #10",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Phuket mein Indian licence se scooter milta hai kya?",
+  "vo": "Shop ne maanga: ___. Rent ₹___ per day, deposit ___, helmet ___.",
+  "close": "Tip: ___. (Licence/IDP rules verify karke hi bolna.)",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 26,
@@ -636,10 +991,17 @@ var SHORTS = [
    "View over the bays"
   ],
   "prep": "Shoulders and knees covered.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #10",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Phuket ke upar baithe Buddha.",
+  "vo": "Big Buddha. Upar tak ___ se aaye. View: ___.",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 27,
@@ -653,10 +1015,17 @@ var SHORTS = [
    "You walking through"
   ],
   "prep": "Shoulders and knees covered.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #11",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Phuket ka Wat Chalong, 30 second mein.",
+  "vo": "(Music only. Text: Wat Chalong, Phuket.)",
+  "close": "Worth it? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 28,
@@ -671,9 +1040,16 @@ var SHORTS = [
   ],
   "prep": "Arrive early for a spot. Confirm sunset time that day.",
   "series": "prices",
-  "sub": "Daily ₹ counter",
-  "feeds": "#1 Cost breakdown",
-  "star": false
+  "sub": "Real prices #11",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "Phuket ka sunset point, aur aaj ka total kharcha.",
+  "vo": "Promthep Cape. Aaj: ___ ₹___, ___ ₹___.",
+  "close": "Aaj ka total: ₹___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 29,
@@ -689,8 +1065,25 @@ var SHORTS = [
   "prep": "Pick the restaurant in advance and ask permission.",
   "series": "india",
   "sub": "Found India #7",
-  "feeds": "#21 Restaurant owners; #4 Veg food",
-  "star": true
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": true,
+  "open": "Patong mein Indian restaurant. Owner se pucha: Thailand kyun?",
+  "vo": "(Owner ka jawab, subtitles ke saath.) Ye yahan ___ saal se hain.",
+  "close": "Found India number 7. India sirf mandiron mein nahi, logon mein bhi hai.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 30,
@@ -706,9 +1099,26 @@ var SHORTS = [
   ],
   "prep": "Note departure and arrival times.",
   "series": "prices",
-  "sub": "Getting around",
-  "feeds": "#7 Transport",
-  "star": true
+  "sub": "Real prices #12",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Phuket se Krabi. Kaise gaye, kitna laga?",
+  "vo": "___ se gaye. ₹___ per person, ___ ghante.",
+  "close": "Mera suggestion: ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 31,
@@ -724,9 +1134,26 @@ var SHORTS = [
   ],
   "prep": "Fri–Sun only, 5–10pm: today (Fri) works. Go early, before stalls sell out.",
   "series": "prices",
-  "sub": "Real prices in ₹",
-  "feeds": "#4 Veg food; #1 Cost",
-  "star": true
+  "sub": "Real prices #13",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Krabi ka weekend night market. ₹___ mein kya kya khaya.",
+  "vo": "Sirf Friday se Sunday. ___ ₹___, ___ ₹___. Veg mein ___ mila.",
+  "close": "Total ₹___, 4 logon ka.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 32,
@@ -740,10 +1167,27 @@ var SHORTS = [
    "Landing"
   ],
   "prep": "Phone strap.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#2 Phuket vs Krabi vs Lanta",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #12",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Railay tak sirf boat se. Road hai hi nahi.",
+  "vo": "Longtail boat, ₹___ per person, ___ minute.",
+  "close": "Worth it? ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 33,
@@ -757,10 +1201,17 @@ var SHORTS = [
    "Walking path between beaches"
   ],
   "prep": "Check boat return times.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#2 Phuket vs Krabi vs Lanta",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #13",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Ek beach jahan koi road nahi pahunchti.",
+  "vo": "Railay. Cliffs, ___, ___.",
+  "close": "Worth a full day? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 34,
@@ -774,27 +1225,51 @@ var SHORTS = [
    "Lagoon reveal"
   ],
   "prep": "Likely steep rope sections on muddy rock. Decide on the spot; camera in your bag or on a chest strap.",
-  "series": "other",
-  "sub": "First-timer",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #14",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Railay lagoon. Rassi pakad ke chadhna padta hai.",
+  "vo": "(Raw. Agar nahi chadhe toh bolo kyun.)",
+  "close": "Worth the risk? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 35,
   "d": "2026-12-20",
   "city": "Krabi",
   "spot": "Tiger Cave Temple, sunrise",
-  "hook": "I climbed 1,260 steps for this",
+  "hook": "1,260 steps: worth it for this view?",
   "shots": [
    "Base sign",
    "Step clips along the way",
    "Summit reveal + Buddha"
   ],
   "prep": "8 km NE of Krabi Town; 30–60 min climb. Start at sunrise, carry water, hide food from the monkeys, knees covered.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #15",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "1,260 seedhiyan. Sunrise se pehle.",
+  "vo": "Tiger Cave Temple, Krabi Town se lagbhag 8 km. Chadhai ___ minute, aur bandar khaana chheen lete hain.",
+  "close": "Worth it for this view? ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 36,
@@ -809,26 +1284,60 @@ var SHORTS = [
   ],
   "prep": "Note cost and travel time.",
   "series": "prices",
-  "sub": "Getting around",
-  "feeds": "#7 Transport",
-  "star": true
+  "sub": "Real prices #14",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "Koh Lanta tak van se. Aur van ferry pe chadh jaati hai.",
+  "vo": "₹___ per person, ___ ghante.",
+  "close": "Easy ya headache? ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 37,
   "d": "2026-12-21",
   "city": "Koh Lanta",
   "spot": "Empty beach + coast road",
-  "hook": "The island Indians skip, and shouldn't",
+  "hook": "The island Indians skip: worth it?",
   "shots": [
    "Empty beach wide",
    "Scooter POV on the coast road",
    "You to camera"
   ],
   "prep": "Helmet; phone mount.",
-  "series": "mistakes",
-  "sub": "Mistakes Indians make #3",
-  "feeds": "#2 Phuket vs Krabi vs Lanta",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #16",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Mujhe lagta hai ye island bahut Indians skip karte hain.",
+  "vo": "Koh Lanta. Khaali beaches, scooter pe coast road, ___.",
+  "close": "Worth it? ___, kyunki ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 38,
@@ -842,10 +1351,17 @@ var SHORTS = [
    "Slow pans"
   ],
   "prep": "Morning light.",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": false
+  "series": "worth",
+  "sub": "Worth it? #17",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": false,
+  "open": "Ek town jo paani pe khada hai.",
+  "vo": "Lanta Old Town. Stilts pe ghar, ___.",
+  "close": "Worth it? ___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 39,
@@ -859,9 +1375,16 @@ var SHORTS = [
   ],
   "prep": "Tripod.",
   "series": "prices",
-  "sub": "Daily ₹ counter",
-  "feeds": "#1 Cost breakdown",
-  "star": false
+  "sub": "Real prices #15",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": false,
+  "open": "Koh Lanta ka sunset, aur aaj ka kharcha.",
+  "vo": "Aaj: ___ ₹___, ___ ₹___.",
+  "close": "Aaj ka total: ₹___.",
+  "long": false,
+  "sitdown": false,
+  "walk": null,
+  "hb": null
  },
  {
   "id": 40,
@@ -876,17 +1399,28 @@ var SHORTS = [
    "B-roll for each"
   ],
   "prep": "Write the 3 verdicts before filming.",
-  "series": "other",
-  "sub": "Teaser",
-  "feeds": "#2 Phuket vs Krabi vs Lanta",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #18",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Phuket, Krabi ya Lanta. Sirf ek chuno toh?",
+  "vo": "Phuket: ___. Krabi: ___. Lanta: ___.",
+  "close": "Mera answer: ___.",
+  "long": true,
+  "sitdown": true,
+  "walk": [
+   "Har jagah ka ek-line verdict",
+   "Kisko kahan rukna chahiye: couples / family / budget",
+   "Mera final pick aur kyun"
+  ],
+  "hb": null
  },
  {
   "id": 41,
   "d": "2026-12-23",
   "city": "Phuket",
   "spot": "Mai Khao beach (runway end)",
-  "hook": "Planes landing over a beach",
+  "hook": "Planes landing over a beach: worth the trip north?",
   "shots": [
    "Wide: beach + approaching plane",
    "Plane overhead, low angle (slow-mo)",
@@ -894,10 +1428,27 @@ var SHORTS = [
    "Group shot with a plane"
   ],
   "prep": "Southern end of Mai Khao, by the runway. In December planes land over the beach. Stay out of restricted areas; grip the phone (jet blast + sand).",
-  "series": "other",
-  "sub": "Cinematic",
-  "feeds": "#3 Itinerary",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? #19",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Ye plane mere sar ke upar se land kar raha hai.",
+  "vo": "Mai Khao beach, Phuket airport ke runway ke paas. December mein planes beach ke upar se land karte hain.",
+  "close": "Worth the trip north? ___.",
+  "long": true,
+  "sitdown": false,
+  "walk": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
+  ],
+  "hb": [
+   "Wide establishing shot, tripod, 10 sec",
+   "Medium shot: people / activity",
+   "Close-up: texture or detail",
+   "You walking into frame",
+   "Slow pan, left to right"
+  ]
  },
  {
   "id": 42,
@@ -911,26 +1462,48 @@ var SHORTS = [
    "Final number reveal"
   ],
   "prep": "Finish the cost log first.",
-  "series": "other",
-  "sub": "Teaser",
-  "feeds": "#1 Cost breakdown",
-  "star": true
+  "series": "prices",
+  "sub": "Real prices · finale",
+  "feeds": "L3 · 12 days: what 4 Indians spent",
+  "star": true,
+  "open": "12 din Thailand, 4 log. Total kharcha kitna?",
+  "vo": "Flights ₹___, hotels ₹___, khaana ₹___, tours ₹___, transport ₹___.",
+  "close": "Per person ₹___. Full breakdown long video mein.",
+  "long": true,
+  "sitdown": true,
+  "walk": [
+   "Total number pehle bolo",
+   "Category-wise breakdown (receipts dikhao)",
+   "Kahan paisa bacha sakte the"
+  ],
+  "hb": null
  },
  {
   "id": 43,
   "d": "2026-12-23",
   "city": "Phuket",
   "spot": "Hotel",
-  "hook": "5 mistakes we made in Thailand",
+  "hook": "5 things that weren't worth it (and the mistakes we made)",
   "shots": [
    "Talking head",
    "B-roll from the whole trip"
   ],
   "prep": "Add mistakes to your notes every day.",
-  "series": "mistakes",
-  "sub": "Mistakes Indians make",
-  "feeds": "#9 Scams",
-  "star": true
+  "series": "worth",
+  "sub": "Worth it? · finale",
+  "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
+  "star": true,
+  "open": "Thailand mein ye 5 cheezein paisa vasool nahi thi.",
+  "vo": "1 ___, 2 ___, 3 ___, 4 ___, 5 ___.",
+  "close": "Poori list aur galtiyan long video mein.",
+  "long": true,
+  "sitdown": true,
+  "walk": [
+   "5 cheezein jo worth nahi thi",
+   "Humari 3 galtiyan",
+   "Agli baar kya karte"
+  ],
+  "hb": null
  },
  {
   "id": 44,
@@ -943,9 +1516,20 @@ var SHORTS = [
   ],
   "prep": "",
   "series": "india",
-  "sub": "Found India",
-  "feeds": "#17 India in Thailand",
-  "star": false
+  "sub": "Found India · finale",
+  "feeds": "L1 · I went looking for India in Thailand",
+  "star": false,
+  "open": "Thailand mein India har jagah mila.",
+  "vo": "Montage: airport, Wat Arun, Brahma, Ramayana, Brahmins, Airavata, Patong.",
+  "close": "Poori kahani long video mein. Link pinned hai.",
+  "long": true,
+  "sitdown": true,
+  "walk": [
+   "Ye safar kyun kiya: India, abroad",
+   "Sabse surprising connection kaunsa tha",
+   "Next country: kya dhoondhoge"
+  ],
+  "hb": null
  }
 ];
 
@@ -958,16 +1542,17 @@ var NIGHTLY = [
 ];
 var PACK = [
   "Waterproof phone pouch",
-  "Small tripod",
+  "Small tripod / selfie stick",
   "Phone strap / scooter mount",
-  "Power bank + spare Olympus batteries",
+  "Power bank (charge it every night) + cable",
+  "Free up 50+ GB on the S25",
   "Extra SD card(s)",
   "Shirt or scarf for shoulders; long trousers (temples)"
 ];
 
 /* ---------- state ---------- */
 var state = load();
-function blank(){ return {v:1,status:{},shots:{},notes:{},nightly:{},pack:{}}; }
+function blank(){ return {v:1,status:{},shots:{},hshots:{},steps:{},notes:{},nightly:{},pack:{}}; }
 function load(){
   try{
     var raw = localStorage.getItem(KEY);
@@ -1025,7 +1610,7 @@ function renderShoot(){
   h += '<h1 class="city" style="color:'+CITY[info.city].color+'">'+esc(info.label)+'</h1>';
   h += '<div class="sub mut small">'+WDL[dn.getDay()]+', '+dn.getDate()+' Dec · Day '+idx+' of '+DAYS.length+
        (list.length? ' · '+filmed+' of '+list.length+' filmed':'')+
-       (starLeft? ' · <span class="acc">★ '+starLeft+' must-film left</span>':'')+'</div>';
+       (starLeft? ' · <span class="must">★ '+starLeft+' must-film left</span>':'')+'</div>';
 
   if(!list.length){
     var backlog = SHORTS.filter(function(s){return st(s.id)<2;});
@@ -1046,9 +1631,9 @@ function renderShoot(){
            '<div class="tag" style="color:'+se.color+';margin-top:6px">'+(next.star?'<span class="star">★ Must-film</span> · ':'')+esc(next.sub)+'</div>'+
            '<h2>'+esc(next.hook)+'</h2>'+
            '<div class="mut small">⌖ '+esc(next.spot)+'</div>'+
-           '<ul>'+next.shots.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+
-           (next.shots.length>3?'<li class="mut">+'+(next.shots.length-3)+' more</li>':'')+'</ul>'+
-           '<button class="big" data-mark="'+next.id+'" data-to="'+(mode==="film"?1:2)+'">'+(mode==="film"?"Mark filmed":"Mark posted")+'</button>'+
+           '<div class="quote">🎙 “'+esc(next.open)+'”</div>'+
+           '<div class="mut small">'+stepsFor(next).length+' steps · speak '+stepsFor(next).filter(function(x){return x.speak;}).length+' times'+(next.long?' · includes long-video takes':'')+'</div>'+
+           '<button class="big '+(mode==="film"?"fy":"fo")+'" data-mark="'+next.id+'" data-to="'+(mode==="film"?1:2)+'">'+(mode==="film"?"Mark filmed":"Mark posted")+'</button>'+
            '<button class="ghost" data-open="'+next.id+'">Open details</button></div>';
     } else {
       h += '<div class="empty"><div style="font-weight:600" class="ok">Day done: all '+list.length+' Shorts posted.</div></div>';
@@ -1059,6 +1644,7 @@ function renderShoot(){
       rest.forEach(function(s){ h += rowHTML(s); });
     }
   }
+  h += '<button class="glink" data-guide="1">How to shoot: the full guide ›</button>';
   h += '<div class="legend"><span><span class="st"></span>To film</span><span><span class="st s1"></span>Filmed</span><span><span class="st s2"></span>Posted</span><span><span class="star">★</span>Must-film</span></div>';
   document.getElementById("shoot").innerHTML = h;
   var sel = document.querySelector(".day.sel");
@@ -1074,23 +1660,64 @@ function rowHTML(s){
 }
 
 /* ---------- render: detail ---------- */
+var openSteps = {};
+function stepsFor(s){
+  var out=[], ser=s.series;
+  if(s.prep) out.push({k:"prep",t:"Before you go",bd:[["blt","Read first"]],body:'<div class="para">'+esc(s.prep)+'</div>'});
+  out.push({k:"open",t:"Say the hook to camera",speak:true,bd:[["bsp","Speak"],["bv","Vertical"],["blt","S25"]],
+    body:'<p class="tip">2 takes. Phone upright at eye level, look into the lens, pause 2 sec before and after.</p><div class="say">“'+esc(s.open)+'”</div><p class="tip">Say it in your own words if this feels stiff. Keep it under 5 sec.</p>'});
+  if(s.shots && s.shots.length){
+    if(s.hb) out.push({k:"vb",t:"B-roll in 4K (one shoot for both videos)",bd:[["bh","Horizontal"],["blt","S25 · 4K"],["blt","No talking"]],list:"shots",items:s.shots.concat(["Wide establishing shot, 10 sec, very still","You walking into frame","Slow pan, left to right"]),
+      tip:"Shoot horizontal in 4K with the subject in the centre third. You’ll crop it to vertical for the Short and use it full-width in the long video. 3–5 sec per clip, 10 sec for wides."});
+    else out.push({k:"vb",t:"Vertical B-roll",bd:[["bv","Vertical"],["blt","S25"],["blt","No talking"]],list:"shots",items:s.shots,
+      tip:"3–5 sec per clip. Hold still, move slowly."});
+  }
+  var ct = ser==="worth"?"Say your verdict":ser==="prices"?"Say the real number":"Say the closing line";
+  var ctip = ser==="worth"?"Decide yes or no on the spot, give one reason. 5 sec.":ser==="prices"?"Use the actual amount you paid. 5 sec.":"One breath, looking into the lens.";
+  out.push({k:"close",t:ct+" to camera",speak:true,bd:[["bsp","Speak"],["bv","Vertical"],["blt","S25"]],
+    body:'<p class="tip">'+ctip+'</p><div class="say">“'+esc(s.close)+'”</div>'});
+  if(s.walk){
+    if(s.sitdown) out.push({k:"walk",t:"Sit-down take for the long video",speak:true,bd:[["bsp","Speak"],["bh","Horizontal"],["blt","S25 on tripod"]],
+      body:'<p class="tip">Sit, phone sideways on the tripod at eye level. 2–4 min. Don’t read: cover these points in order.</p><ol class="pts">'+s.walk.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'});
+    else out.push({k:"walk",t:"Walk-and-talk for the long video",speak:true,bd:[["bsp","Speak"],["bh","Horizontal"],["blt","Friend: iPhone 17"]],
+      body:'<p class="tip">Best: your friend films you on the iPhone 17, held sideways, walking a step ahead of you. Without them: S25 sideways at arm’s length. 60–90 sec, walking slowly with the place behind you. Don’t read: hit these 3 points in order.</p><ol class="pts">'+s.walk.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><p class="tip" style="margin-top:8px">Goes into '+esc(s.feeds)+'.</p>'});
+  }
+  if(!s.sitdown) out.push({k:"amb",t:"10 sec of natural sound",bd:[["bv","Vertical"],["blt","S25"],["blt","Silence"]],
+    body:'<p class="tip">Hold the phone still for 10 sec while nobody talks. It goes under your voice-over.</p>'});
+  out.push({k:"vo",t:"Tonight: record the voice-over",speak:true,bd:[["bsp","Voice-over"],["blt","Hotel room"],["blt","S25 recorder"]],
+    body:'<p class="tip">Quiet room, phone 15 cm from your mouth. Fill in every ___ first.</p><div class="say vo">'+esc(s.vo)+'</div>'+
+      '<p class="tip" style="margin-top:10px"><b>Edit:</b> 0–3 sec hook clip → voice-over over the B-roll → last 3–5 sec your closing line. Add the key words as on-screen text.</p>'});
+  return out;
+}
 function renderDetail(){
   var s = byId(openId); if(!s) return;
   var se = SERIES[s.series], status = st(s.id);
-  var done = state.shots[s.id]||[];
-  var h = '<button class="back" data-close="1">‹ Back</button>';
+  var sd = state.steps[s.id]||{};
+  var steps = stepsFor(s);
+  var nd = steps.filter(function(x){return sd[x.k];}).length;
+  if(openSteps.__id!==s.id){ openSteps={__id:s.id}; var f=steps.filter(function(x){return !sd[x.k];})[0]; if(f) openSteps[f.k]=true; }
+  var h = '<div style="display:flex;justify-content:space-between;align-items:center"><button class="back" data-close="1">‹ Back</button><button class="glink" data-guide="1" style="margin-bottom:12px">Guide ›</button></div>';
   h += '<div class="detail"><div class="tag" style="color:'+se.color+'">'+(s.star?'<span class="star">★ Must-film</span> · ':'')+esc(s.sub)+'</div>';
   h += '<h2>'+esc(s.hook)+'</h2><div class="mut small">⌖ '+esc(s.spot)+' · <span style="color:'+CITY[s.city].color+'">'+esc(s.city)+'</span></div>';
-  h += '<div class="h">Shots</div>';
-  s.shots.forEach(function(x,i){
-    h += '<button class="chk'+(done[i]?' on':'')+'" data-shot="'+i+'"><span class="box">'+(done[i]?'✓':'')+'</span><span class="lt">'+esc(x)+'</span></button>';
+  h += '<div class="prog-s">'+nd+' of '+steps.length+' steps done · tap a step to open it</div>';
+  steps.forEach(function(x,n){
+    var dn=!!sd[x.k], op=!!openSteps[x.k];
+    h += '<div class="stp'+(dn?' done':'')+(op?' open':'')+'">';
+    h += '<button class="stp-h" data-step="'+x.k+'"><span class="stp-n">'+(dn?'✓':(n+1))+'</span><span class="stp-t"><div class="tt">'+esc(x.t)+'</div><div class="bds">'+
+         x.bd.map(function(b){return '<span class="bd '+b[0]+'">'+(b[0]==="bv"?"▯ ":b[0]==="bh"?"▭ ":b[0]==="bsp"?"🎙 ":"")+esc(b[1])+'</span>';}).join("")+'</div></span><span class="stp-c">›</span></button>';
+    h += '<div class="stp-b">';
+    if(x.list){
+      var arr=(state[x.list][s.id])||[];
+      if(x.tip) h += '<p class="tip">'+esc(x.tip)+'</p>';
+      x.items.forEach(function(it,i){ h += '<button class="chk'+(arr[i]?' on':'')+'" data-'+(x.list==="shots"?"shot":"hshot")+'="'+i+'"><span class="box">'+(arr[i]?'✓':'')+'</span><span class="lt">'+esc(it)+'</span></button>'; });
+    } else h += x.body;
+    h += '<button class="stp-done" data-stepdone="'+x.k+'">'+(dn?'Done ✓ (tap to undo)':'Mark step done')+'</button>';
+    h += '</div></div>';
   });
-  if(s.prep){ h += '<div class="h">Before you go</div><div class="para">'+esc(s.prep)+'</div>'; }
-  h += '<div class="h">Feeds long video</div><div class="para">'+esc(s.feeds)+'</div>';
   h += '<div class="h">Notes</div><textarea id="notes" placeholder="Ticket ฿500 · clips IMG_0412–0431"></textarea>';
   h += '<div class="btns">'+
-       '<button class="'+(status>=1?'ghost done':'big')+'" data-set="1">'+(status>=1?'Filmed ✓':'Mark filmed')+'</button>'+
-       '<button class="'+(status>=2?'ghost done':(status===1?'big':'ghost'))+'" data-set="2">'+(status>=2?'Posted ✓':'Mark posted')+'</button></div>';
+       '<button class="'+(status>=1?'ghost done d1':'big fy')+'" data-set="1">'+(status>=1?'Filmed ✓':'Mark filmed')+'</button>'+
+       '<button class="'+(status>=2?'ghost done d2':(status===1?'big fo':'ghost'))+'" data-set="2">'+(status>=2?'Posted ✓':'Mark posted')+'</button></div>';
   h += '<div class="note mut small">Tap a done button again to undo.</div></div>';
   var el = document.getElementById("detail");
   el.innerHTML = h;
@@ -1099,11 +1726,31 @@ function renderDetail(){
   ta.addEventListener("input",function(){ state.notes[s.id]=ta.value; save(); });
 }
 
+/* ---------- render: guide (child page) ---------- */
+var GUIDE = [
+ ["The 2 golden rules", '<ol class="pts"><li><b>Anything you say to camera is filmed on location.</b> You can’t recreate it later. Voice-over can be recorded any time.</li><li><b>The S25 shoots everything.</b> Your friend’s iPhone 17 is only for filming you during walk-and-talks (about 15 takes), so you aren’t holding the camera yourself.</li></ol>'],
+ ["Shorts vs long videos", '<ol class="pts"><li><b>Shorts (44):</b> vertical, S25, 20–45 sec, edited and posted on the trip, 1–2 a day.</li><li><b>Long videos (3):</b> horizontal, 12–20 min each, edited at home from 27 Dec.<br>L1 Found India · L2 Worth it? · L3 Real prices.</li><li>Long videos are built from the <b>walk-and-talk</b>, <b>sit-down</b> and <b>4K B-roll</b> steps. Skip those and there’s no long video.</li><li><b>4K trick:</b> at long-video stops, B-roll is shot once, horizontal in 4K, then cropped to vertical for the Short.</li></ol>'],
+ ["How much talking, by storyline", '<ol class="pts"><li><b>Found India:</b> Short about 25% you on camera, 75% voice-over. Long video about 50/50.</li><li><b>Worth it?:</b> Short is mostly visuals and music, with a 5-sec verdict on camera. Long video about 40% on camera.</li><li><b>Real prices:</b> prices as on-screen text, your reaction and the final ₹ on camera. Long video about 50/50 (sit-down breakdown).</li></ol>'],
+ ["Every stop, in order", '<ol class="pts"><li>Hook to camera · vertical · S25</li><li>B-roll · S25 (vertical, or horizontal 4K at long-video stops)</li><li>Verdict, price or closing line to camera · vertical · S25</li><li>If shown: walk-and-talk · <b>horizontal</b> · friend films on iPhone 17</li><li>10 sec of natural sound</li></ol><p class="tip">About 5 min per stop, 10 min if it has long-video steps. Each Short’s page lists its exact steps.</p>'],
+ ["Every night", '<ol class="pts"><li>Fill the ___ in today’s voice-over scripts, then record them on the S25 in a quiet room.</li><li>Edit 1–2 Shorts and post them; mark them Posted.</li><li>Back up footage and clear cards.</li><li>Do the Checklist tab’s night list.</li></ol>'],
+ ["Framing and sound tips", '<ol class="pts"><li>Vertical: phone at eye level, your eyes in the top third, look at the lens, not the screen.</li><li>Horizontal: walk slowly, keep the place behind you, don’t zoom. In 4K keep the subject in the centre third so the vertical crop works.</li><li>Storage: 4K uses a lot of space. Free 50+ GB before flying and offload every night.</li><li>Battery: the S25 does everything. Carry a power bank and charge it every night.</li><li>Lock focus and exposure before talking (long-press on the screen) [check on your S25].</li><li>Always 2 takes of every spoken line, with 2 sec of silence before and after.</li><li>Wind: turn your back to it and hold the phone closer. A clip-on mic helps most at beaches and markets.</li></ol>'],
+];
+var openGuide = {0:true}, guideFrom = "shoot";
+function renderGuide(){
+  var h = '<button class="back" data-gback="1">‹ Back</button><h1 class="city" style="margin-bottom:14px">How to shoot</h1>';
+  GUIDE.forEach(function(g,i){
+    var op=!!openGuide[i];
+    h += '<div class="stp'+(op?' open':'')+'"><button class="stp-h" data-g="'+i+'"><span class="stp-n">'+(i+1)+'</span><span class="stp-t"><div class="tt">'+g[0]+'</div></span><span class="stp-c">›</span></button><div class="stp-b">'+g[1]+'</div></div>';
+  });
+  document.getElementById("guide").innerHTML = h;
+}
+
 /* ---------- render: checklist ---------- */
 function renderCheck(){
   var t = todayISO();
   var night = state.nightly[t]||[];
   var h = '<h1 class="city" style="margin-bottom:14px">Checklist</h1>';
+  h += '<button class="gcard" data-guide="1"><span>🎬 How to shoot: the full guide</span><span>›</span></button>';
   h += '<div class="sec">Every night</div>';
   NIGHTLY.forEach(function(x,i){
     h += '<button class="chk'+(night[i]?' on':'')+'" data-night="'+i+'"><span class="box">'+(night[i]?'✓':'')+'</span><span class="lt">'+esc(x)+'</span></button>';
@@ -1118,7 +1765,7 @@ function renderCheck(){
   var f = SHORTS.filter(function(s){return st(s.id)>=1;}).length;
   var p = SHORTS.filter(function(s){return st(s.id)>=2;}).length;
   var sf = SHORTS.filter(function(s){return s.star && st(s.id)>=1;}).length, sn = SHORTS.filter(function(s){return s.star;}).length;
-  h += '<div class="prog" style="border-color:#B8860B;margin-top:22px"><div class="top"><span class="star">★ Must-films</span><span class="mut">'+sf+'/'+sn+' filmed</span></div><div class="bar"><i style="width:'+Math.round(sf/sn*100)+'%;background:#B8860B"></i></div></div>';
+  h += '<div class="prog" style="border-color:var(--must);margin-top:22px"><div class="top"><span class="star">★ Must-films</span><span class="mut">'+sf+'/'+sn+' filmed</span></div><div class="bar"><i style="width:'+Math.round(sf/sn*100)+'%;background:var(--must)"></i></div></div>';
   h += '<div class="sec" style="margin-top:14px">Trip progress · '+f+' of '+SHORTS.length+' filmed · '+p+' posted</div>';
   Object.keys(SERIES).forEach(function(k){
     var ls = SHORTS.filter(function(s){return s.series===k;});
@@ -1134,6 +1781,9 @@ function renderCheck(){
   h += '<button class="link" id="exp">↓ Save backup file</button><button class="link" id="imp">↑ Restore from file</button>';
   h += '<input type="file" id="file" accept="application/json,.json" class="hidden">';
   h += '<div class="note" id="msg"></div>';
+  h += '<div class="sec" style="margin-top:22px">Start fresh</div>';
+  h += '<div class="para">Clears every tick, note and status. Use it once after testing, before 12 Dec.</div>';
+  h += '<button class="reset" id="reset">Reset all progress</button>';
   h += '<div class="mut small" style="margin-top:20px">Version '+VERSION+'</div>';
   document.getElementById("check").innerHTML = h;
 }
@@ -1144,11 +1794,13 @@ function show(v){
   document.getElementById("shoot").classList.toggle("hidden", v!=="shoot");
   document.getElementById("detail").classList.toggle("hidden", v!=="detail");
   document.getElementById("check").classList.toggle("hidden", v!=="check");
-  document.getElementById("nav-shoot").classList.toggle("on", v!=="check");
-  document.getElementById("nav-check").classList.toggle("on", v==="check");
+  document.getElementById("guide").classList.toggle("hidden", v!=="guide");
+  document.getElementById("nav-shoot").classList.toggle("on", v==="shoot"||v==="detail"||(v==="guide"&&guideFrom!=="check"));
+  document.getElementById("nav-check").classList.toggle("on", v==="check"||(v==="guide"&&guideFrom==="check"));
   if(v==="shoot") renderShoot();
   if(v==="detail") renderDetail();
   if(v==="check") renderCheck();
+  if(v==="guide") renderGuide();
   window.scrollTo(0,0);
 }
 function setStatus(id,to){
@@ -1167,14 +1819,25 @@ document.getElementById("shoot").addEventListener("click",function(e){
   if(b.dataset.cycle){ var id=+b.dataset.cycle; state.status[id]=(st(id)+1)%3; save(); renderShoot(); return; }
   if(b.dataset.mark){ state.status[+b.dataset.mark]=+b.dataset.to; save(); renderShoot(); return; }
   if(b.dataset.open){ openId=+b.dataset.open; show("detail"); return; }
+  if(b.dataset.guide){ guideFrom="shoot"; show("guide"); return; }
 });
 document.getElementById("detail").addEventListener("click",function(e){
   var b = e.target.closest("button"); if(!b) return;
   if(b.dataset.close){ show("shoot"); return; }
-  if(b.dataset.shot!==undefined){
-    var arr = state.shots[openId] || (state.shots[openId]=[]);
-    var i=+b.dataset.shot; arr[i]=!arr[i]; save();
-    var y=window.scrollY; renderDetail(); window.scrollTo(0,y); return;
+  if(b.dataset.guide){ guideFrom="detail"; show("guide"); return; }
+  var y=window.scrollY;
+  if(b.dataset.step){ openSteps[b.dataset.step]=!openSteps[b.dataset.step]; renderDetail(); window.scrollTo(0,y); return; }
+  if(b.dataset.stepdone){
+    var sd=state.steps[openId]||(state.steps[openId]={}); var k=b.dataset.stepdone; sd[k]=!sd[k];
+    if(sd[k]){ openSteps[k]=false; var nx=stepsFor(byId(openId)).filter(function(x){return !sd[x.k];})[0]; if(nx) openSteps[nx.k]=true; }
+    save(); renderDetail(); window.scrollTo(0,y); return;
+  }
+  if(b.dataset.shot!==undefined || b.dataset.hshot!==undefined){
+    var key = b.dataset.shot!==undefined ? "shots" : "hshots";
+    var store = state[key] || (state[key]={});
+    var arr = store[openId] || (store[openId]=[]);
+    var i=+(b.dataset.shot!==undefined?b.dataset.shot:b.dataset.hshot); arr[i]=!arr[i]; save();
+    renderDetail(); window.scrollTo(0,y); return;
   }
   if(b.dataset.set){ setStatus(openId,+b.dataset.set); var y2=window.scrollY; renderDetail(); window.scrollTo(0,y2); }
 });
@@ -1186,8 +1849,19 @@ document.getElementById("check").addEventListener("click",function(e){
     for(var k in state.nightly){ if(k<t) delete state.nightly[k]; }
     save(); renderCheck(); return;
   }
+  if(b.dataset.guide){ guideFrom="check"; show("guide"); return; }
   if(b.dataset.pack!==undefined){ var j=+b.dataset.pack; state.pack[j]=!state.pack[j]; save(); renderCheck(); return; }
   if(b.id==="inst" && installEvt){ installEvt.prompt(); installEvt.userChoice.then(function(){ installEvt=null; renderCheck(); }); return; }
+  if(b.id==="reset"){
+    if(!b.classList.contains("arm")){
+      b.classList.add("arm"); b.textContent="Tap again to erase everything";
+      setTimeout(function(){ if(document.body.contains(b)){ b.classList.remove("arm"); b.textContent="Reset all progress"; } },4000);
+      return;
+    }
+    state=blank(); save(); renderCheck();
+    var m=document.getElementById("msg"); m.className="note ok"; m.textContent="All progress cleared. Ready for 12 Dec.";
+    return;
+  }
   if(b.id==="exp"){ exportData(); return; }
   if(b.id==="imp"){ document.getElementById("file").click(); return; }
 });
@@ -1216,6 +1890,12 @@ function exportData(){
   setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
   var m=document.getElementById("msg"); m.className="note ok"; m.textContent="Backup saved to your downloads.";
 }
+
+document.getElementById("guide").addEventListener("click",function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.gback){ show(guideFrom==="detail"?"detail":guideFrom); return; }
+  if(b.dataset.g!==undefined){ var i=+b.dataset.g; openGuide[i]=!openGuide[i]; var y=window.scrollY; renderGuide(); window.scrollTo(0,y); }
+});
 
 /* swipe between days on the Shoot screen */
 (function(){
