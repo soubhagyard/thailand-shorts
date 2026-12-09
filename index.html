@@ -118,6 +118,9 @@ nav button.on{color:var(--ink);font-weight:600}
 .say.vo{background:#f4f6ff;border-color:#1F6FD1;font-size:14px}
 .pts{margin:6px 0 0;padding-left:20px;font-size:14px}
 .pts li{margin-bottom:4px}
+.saylist .ln{margin:0 0 7px;font-size:14.5px;line-height:1.45}
+.feel{margin:4px 0 8px;padding:6px 9px;background:#fff;border:1.5px dashed var(--must);border-radius:8px;font-size:13.5px;font-weight:600;color:var(--must)}
+.tr .ln{margin:0 0 7px}
 .stp-done{margin-top:10px;font-size:13px;font-weight:600;color:var(--ink);border:1px solid var(--ink);border-radius:9px;padding:7px 12px}
 .stp.done .stp-done{background:var(--ink);color:#fff}
 .quote{font-size:15px;margin:8px 0 4px;color:var(--text)}
@@ -145,7 +148,7 @@ nav button.on{color:var(--ink);font-weight:600}
 
 <script>
 "use strict";
-var VERSION = "10";
+var VERSION = "11";
 var KEY = "thailand-shorts-state";
 
 var SERIES = {
@@ -269,7 +272,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "Welcome to Suvarnabhumi, Bangkok's main airport. Suvarna means gold, bhumi means land: the golden land. That's pure Sanskrit.\nNow look at this. In the middle of the departure hall, a golden Samudra Manthan, about 20 metres long. Devas on one side, asuras on the other, churning the ocean for amrit, exactly the story we grew up with.\nAnd these giants all around the hall? They're from the Ramakien, Thailand's Ramayana. The green one in the centre is Tosakan. That's Ravana.\n[FEEL: what you felt seeing this the moment you landed]\nSo that's my plan for this trip: find India in Thailand. And it found me first.",
+  "ws_hi": "Welcome to Suvarnabhumi, Bangkok ka main airport. Suvarna matlab sona, bhumi matlab zameen: golden land. Pure Sanskrit.\nAb ye dekho. Departure hall ke beech mein sone ka Samudra Manthan, lagbhag 20 metre lamba. Ek taraf devas, doosri taraf asuras, amrit ke liye sagar math rahe hain, bilkul wahi kahani jo hum bachpan se sunte aaye.\nAur hall mein ye giants? Ye Ramakien se hain, Thailand ki Ramayana. Beech wala hara Tosakan hai. Yaani Ravana.\n[FEEL: land karte hi ye dekh ke kya laga]\nToh is trip ka plan: Thailand mein India dhoondhna. Aur India ne mujhe pehle dhoondh liya."
  },
  {
   "id": 2,
@@ -289,14 +294,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "Look how big this Buddha is.",
-  "vo": "Wat Paknam, on Bangkok's Thonburi side. We came from ___, it took ___ minutes. Entry ___.",
+  "vo": "Wat Paknam dates back to 1610. This giant Buddha is new: about 69 metres tall, roughly a 20-storey building, finished only a few years ago. We came from ___, entry ___.",
   "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Ye Buddha kitna bada hai, dekho.",
-  "vo_hi": "Wat Paknam, Bangkok ka Thonburi side. Yahan tak ___ se aaye, ___ minute lage. Entry ___.",
+  "vo_hi": "Wat Paknam 1610 se hai. Ye giant Buddha naya hai: lagbhag 69 metre ooncha, 20 manzil ki building jitna, kuch hi saal pehle bana. Hum ___ se aaye, entry ___.",
   "close_hi": "Worth it? ___, kyunki ___."
  },
  {
@@ -341,7 +346,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "This is Wat Arun, the Temple of Dawn. The story goes that King Taksin passed this temple by boat at dawn and vowed to restore it.\nIts name comes from Aruna, the charioteer of Surya, the god of dawn.\nThe tall central tower stands for Mount Meru, the centre of the universe in Hindu cosmology. And up there on the second level: four statues of Indra, riding his three-headed elephant, Airavata.\nAt the gate, these giant guardians are from the Ramakien. One of them is Thotsakan, their Ravana.\n[FEEL: how it feels to find Aruna, Meru and Indra in a Buddhist temple]",
+  "ws_hi": "Ye Wat Arun hai, Temple of Dawn. Kehte hain King Taksin subah-subah boat se yahan se guzre aur is mandir ko phir se banane ka vow liya.\nNaam Aruna se aaya hai, Surya ke saarthi, subah ke devta.\nBeech ka ooncha tower Meru parvat ka symbol hai, Hindu cosmology mein brahmand ka kendra. Aur upar doosre level pe: chaar statues, Indra apne teen sir wale haathi Airavata pe.\nGate pe ye giant guards Ramakien se hain. Inme ek Thotsakan hai, yaani Ravana.\n[FEEL: Buddhist mandir mein Aruna, Meru aur Indra mil gaye, kaisa laga]"
  },
  {
   "id": 4,
@@ -384,7 +391,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "This is the Erawan Shrine, right in the middle of Bangkok's shopping district.\nIt was built in 1956. A government hotel was going up here and construction kept going wrong, so they put up this shrine to calm the spirits. And the problems stopped.\nThe god inside is Brahma, with four faces. Thais call him Phra Phrom.\nPeople pray here for jobs, for exams, for a baby. And when a wish comes true, they pay these dancers to perform as a thank-you.\nIn India, Brahma temples are rare. Pushkar is the famous one.\n[FEEL: what it was like to see crowds praying to Brahma here every day]",
+  "ws_hi": "Ye Erawan Shrine hai, Bangkok ke shopping area ke bilkul beech.\n1956 mein bana. Yahan ek sarkari hotel ban raha tha aur kaam mein baar-baar gadbad ho rahi thi, toh aatmaon ko shaant karne ke liye ye shrine banaya. Aur gadbad ruk gayi.\nAndar Brahma ji hain, chaar mukh wale. Thai log unhe Phra Phrom kehte hain.\nLog yahan naukri, exam, bachche ke liye maangte hain. Aur mannat poori hone pe shukriya mein ye dancers se dance karwate hain.\nIndia mein Brahma ji ke mandir kam hain. Pushkar sabse famous hai.\n[FEEL: yahan roz Brahma ji ke liye bheed dekh ke kaisa laga]"
  },
  {
   "id": 5,
@@ -403,14 +412,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "An unfinished metro bridge that became a park.",
-  "vo": "Chao Phraya Sky Park. A skytrain project that was never finished, now a free park, open 5am to 8pm. And at sunset, Wat Arun right across the river.",
+  "vo": "Chao Phraya Sky Park was the skeleton of a skytrain line that was never finished. In 2020, it became Bangkok's first park over the river. Free, 5am to 8pm. And at sunset, Wat Arun right across the water.",
   "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Ek adhoora metro bridge, jo ab park ban gaya.",
-  "vo_hi": "Chao Phraya Sky Park. Kabhi poora na hua skytrain project, ab free park hai, subah 5 se raat 8 tak. Aur sunset pe saamne Wat Arun.",
+  "vo_hi": "Chao Phraya Sky Park ek adhoori skytrain line ka dhaancha tha. 2020 mein ye river ke upar Bangkok ka pehla park bana. Free, subah 5 se raat 8. Aur sunset pe saamne Wat Arun.",
   "close_hi": "Worth it? ___, kyunki ___."
  },
  {
@@ -453,7 +462,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "This is Khao San Road. Khao san means milled rice: this was once a rice market street.\nFrom the 1980s, guesthouses opened here, and it became one of the most famous backpacker streets in the world.\nHere's what things cost tonight: pad thai ₹___, a drink ₹___, a foot massage ₹___.\nIn India, the same would cost about ₹___.\n[FEEL: your honest take on the vibe here]\nTip: check prices before you order.",
+  "ws_hi": "Ye Khao San Road hai. Khao san matlab milled rice: ye kabhi chawal ka bazaar tha.\n1980s se yahan guesthouses khulne lage, aur ye duniya ki sabse famous backpacker streets mein se ek ban gayi.\nAaj raat ke prices: pad thai ₹___, drink ₹___, foot massage ₹___.\nIndia mein yahi lagbhag ₹___ ka hota.\n[FEEL: yahan ka vibe kaisa laga, sach batao]\nTip: order karne se pehle price pooch lo."
  },
  {
   "id": 7,
@@ -525,7 +536,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "This is Chatuchak, open only on weekends: around 15,000 stalls in 26 sections.\nI came with ₹2,000. Here's what I got: ___ for ₹___, ___ for ₹___.\nIn India, this would cost about ₹___.\n[FEEL: how it felt walking through this chaos]\nTip: come at 9, before the heat and the crowds.",
+  "ws_hi": "Ye Chatuchak hai, sirf weekend pe khulta hai: lagbhag 15,000 stalls, 26 sections.\nMain ₹2,000 lekar aaya. Ye mila: ___ ₹___ mein, ___ ₹___ mein.\nIndia mein ye lagbhag ₹___ ka hota.\n[FEEL: is bheed-bhaad mein ghoomna kaisa laga]\nTip: 9 baje aao, garmi aur bheed se pehle."
  },
  {
   "id": 9,
@@ -568,7 +581,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "This is Wat Pho. Around this main hall: about 150 marble panels, carved with the Ramakien, Thailand's Ramayana.\nThis one is Hanuman. And this, Thotsakan: Ravana. Same story, same heroes, just Thai names.\nWat Pho is also known as the birthplace of Thai massage, and was called Thailand's first public university, with stone inscriptions teaching medicine and more.\nAnd inside: a reclining Buddha, 46 metres long.\n[FEEL: what it felt like to find the Ramayana carved in a Buddhist temple]",
+  "ws_hi": "Ye Wat Pho hai. Is main hall ke chaaron taraf lagbhag 150 marble panels, jin pe Ramakien khudi hai, Thailand ki Ramayana.\nYe Hanuman hain. Aur ye Thotsakan: Ravana. Kahani wahi, hero wahi, bas naam Thai.\nWat Pho ko Thai massage ka janmasthan bhi maana jaata hai, aur ise Thailand ki pehli public university kaha gaya, patthar pe likhi medicine aur gyaan ki shiksha ke saath.\nAur andar: 46 metre lambe leten hue Buddha.\n[FEEL: Buddhist mandir mein Ramayana khudi dekh ke kaisa laga]"
  },
  {
   "id": 10,
@@ -636,7 +651,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "This red arch is the Giant Swing, built in 1784.\nBrahmins once held a ceremony here for Lord Shiva: young men swung higher and higher to grab a bag of gold hung up high. The swinging stopped long ago, but Brahmins still hold the ceremony every year.\nRight beside it is Devasathan, the official centre of Hinduism in Thailand, with shrines to Shiva, Ganesha and Vishnu.\nAnd here's the part that got me: the royal Brahmins of Thailand are believed to descend from priests from Rameswaram, in Tamil Nadu.\n[FEEL: what it meant to find a Rameswaram connection in Bangkok]",
+  "ws_hi": "Ye laal arch Giant Swing hai, 1784 mein bana.\nKabhi yahan Brahmin Shiva ji ke liye ceremony karte the: jawan ladke oonchi se oonchi jhoola jhoolte the, upar latki sone ki potli pakadne ke liye. Jhoolna kab ka band hai, par Brahmin aaj bhi har saal ceremony karte hain.\nBagal mein Devasathan hai, Thailand mein Hinduism ka official kendra, Shiva, Ganesha aur Vishnu ke mandir ke saath.\nAur jo baat dil ko chhoo gayi: Thailand ke royal Brahmin Tamil Nadu ke Rameswaram ke pujariyon ke vansh se maane jaate hain.\n[FEEL: Bangkok mein Rameswaram ka connection mil ke kaisa laga]"
  },
  {
   "id": 12,
@@ -733,7 +750,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is Asiatique, and these old warehouses have a story. They were the docks of the East Asiatic Company, a Danish trading company founded in 1897.\nThe port shut down in 1947. In 2012, it reopened as this riverfront market. Many dinner cruises leave from here.\nTonight's cruise cost ₹___ per person. Food: ___. The view: ___.\n[FEEL: what Bangkok at night from the river felt like]\nWorth it? ___.",
+  "ws_hi": "Ye Asiatique hai, aur in purane warehouses ki kahani hai. Ye East Asiatic Company ke docks the, ek Danish trading company jo 1897 mein bani.\nPort 1947 mein band hua. 2012 mein ye riverfront market ban ke khula. Kai dinner cruise yahin se chalte hain.\nAaj ka cruise ₹___ per person. Khaana: ___. View: ___.\n[FEEL: raat ko river se Bangkok dekh ke kaisa laga]\nWorth it? ___."
  },
  {
   "id": 15,
@@ -776,7 +795,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "This is the Erawan Museum. And that elephant is Airavata, Indra's mount. In Thai, Erawan.\nIn the legends, Erawan has 33 heads. Artists usually show three.\nThe bronze elephant weighs about 250 tonnes and stands on a 15-metre base.\nInside, it's built like the Hindu universe: the underworld and the earth in the base, and heaven inside the elephant's belly.\nIt was built in 2003 by the same man who created the Ancient City next door.\n[FEEL: what it felt like standing under Indra's elephant]",
+  "ws_hi": "Ye Erawan Museum hai. Aur wo haathi Airavata hai, Indra ka vaahan. Thai mein Erawan.\nKathaon mein Erawan ke 33 sir hain. Artist aksar teen dikhate hain.\nYe bronze ka haathi lagbhag 250 ton ka hai aur 15 metre oonche base pe khada hai.\nAndar ise Hindu brahmand ki tarah banaya gaya: paataal aur dharti base mein, aur swarg haathi ke pet ke andar.\n2003 mein usi insaan ne banaya jisne paas wali Ancient City banayi.\n[FEEL: Indra ke haathi ke neeche khade hoke kaisa laga]"
  },
  {
   "id": 16,
@@ -818,7 +839,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is Muang Boran, the Ancient City. The whole park is shaped like a map of Thailand.\nOver a hundred temples and palaces, some life-size, some scaled down, each placed where the real one stands. They were built with experts from Thailand's National Museum.\nIt was started in 1963 by Lek Viriyaphant, the same man behind the Erawan Museum.\nEntry was ₹___, the cart ₹___.\n[FEEL: what it felt like to cross a whole country in one day]\nWorth a whole day? ___.",
+  "ws_hi": "Ye Muang Boran hai, Ancient City. Poora park Thailand ke map ke shape mein hai.\nSau se zyada mandir aur mahal, kuch asli size ke, kuch chhote, sab wahin rakhe jahan asli wale hain. Thailand ke National Museum ke experts ke saath banaye gaye.\n1963 mein Lek Viriyaphant ne shuru kiya, wahi jinhone Erawan Museum banaya.\nEntry ₹___, cart ₹___.\n[FEEL: ek din mein poora desh ghoom ke kaisa laga]\nPoora din worth it? ___."
  },
  {
   "id": 17,
@@ -864,14 +887,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "A park in the middle of Bangkok, with giant lizards walking around.",
-  "vo": "Lumphini Park. Joggers in the morning, and about 400 water monitor lizards living around the lakes.",
+  "vo": "Lumphini Park is named after Lumbini in Nepal, where the Buddha was born. King Rama VI gave it to the people in 1925, Thailand's first public park. Today, about 400 water monitor lizards live around its lakes.",
   "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Bangkok ke beech ek park, aur isme bade bade lizards ghoomte hain.",
-  "vo_hi": "Lumphini Park. Subah joggers, aur jheelon ke aas-paas lagbhag 400 water monitor lizards.",
+  "vo_hi": "Lumphini Park ka naam Nepal ke Lumbini pe hai, jahan Buddha ka janm hua. King Rama VI ne 1925 mein ise janta ko diya, Thailand ka pehla public park. Aaj iski jheelon ke paas lagbhag 400 water monitor lizards rehte hain.",
   "close_hi": "Worth it? ___, kyunki ___."
  },
  {
@@ -908,7 +931,9 @@ var SHORTS = [
    "Bangkok ke 3 din ek line mein",
    "Sabse mehenga kya pada, sabse sasta kya",
    "Agli baar kya alag karoge"
-  ]
+  ],
+  "ws": "3 days in Bangkok, 4 of us. Here's the total: ₹___ per person.\nHotel ₹___, food ₹___, getting around ₹___, shopping ₹___, tickets ₹___.\nMost expensive thing: ___. Best value: ___.\n[FEEL: was Bangkok what you expected?]\nNext time, I'd ___.",
+  "ws_hi": "Bangkok mein 3 din, hum 4 log. Total: ₹___ per person.\nHotel ₹___, khaana ₹___, ghoomna ₹___, shopping ₹___, tickets ₹___.\nSabse mehenga: ___. Sabse paisa vasool: ___.\n[FEEL: Bangkok jaisa socha tha waisa nikla?]\nAgli baar main ___."
  },
  {
   "id": 20,
@@ -950,7 +975,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is Phuket Old Town. These colourful shophouses are built in the Sino-Portuguese style.\nThey come from the tin-mining boom of the 1800s, when Hokkien Chinese miners came here, married local Thai women, and created a new culture called Baba, or Peranakan.\nAnd here's an India link: Phuket's tin-mining history also counts Indians among the people who settled here.\n[FEEL: how this felt compared with Bangkok]\nWorth it? ___.",
+  "ws_hi": "Ye Phuket Old Town hai. Ye rang-birange shophouses Sino-Portuguese style mein bane hain.\nYe 1800s ke tin-mining boom se hain, jab Hokkien Chinese miners yahan aaye, local Thai auraton se shaadi ki, aur ek nayi culture bani, Baba ya Peranakan.\nAur India ka link: Phuket ke tin-mining itihaas mein yahan basne walon mein Indians bhi the.\n[FEEL: Bangkok ke mukable ye kaisa laga]\nWorth it? ___."
  },
  {
   "id": 21,
@@ -993,7 +1020,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is the Similan Islands. Similan comes from the Malay word sembilan, meaning nine: nine islands.\nIt's a national park, open only from mid-October to mid-May. We left Khao Lak at ___ and reached here in about an hour and a half.\nThe water is so clear that ___.\n[FEEL: your first moment seeing this water]\nWorth the early start? ___.",
+  "ws_hi": "Ye Similan Islands hain. Similan Malay shabd sembilan se aaya, matlab nau: nau dweep.\nYe national park hai, sirf mid-October se mid-May tak khulta hai. Hum Khao Lak se ___ baje nikle aur lagbhag dedh ghante mein pahunche.\nPaani itna saaf hai ki ___.\n[FEEL: pehli baar ye paani dekh ke kaisa laga]\nJaldi uthna worth it? ___."
  },
  {
   "id": 22,
@@ -1035,7 +1064,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "What a Similan day trip really costs. Our tour: ₹___ per person.\nIncluded: ___. Not included: ___. The national park fee for foreigners is 500 baht per adult.\n[FEEL: was it worth the money?]\nTip: ___.",
+  "ws_hi": "Similan day trip ka asli kharcha. Humara tour: ₹___ per person.\nIncluded: ___. Nahi included: ___. Foreigners ke liye national park fee 500 baht per adult hai.\n[FEEL: paisa vasool laga?]\nTip: ___."
  },
  {
   "id": 23,
@@ -1081,14 +1112,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "This is the view everyone climbs for.",
-  "vo": "Sail Rock, on Island 8. A short, steep climb, and below you: Donald Duck Bay.",
+  "vo": "Sail Rock, on Island 8. A short, steep climb, and below you: Donald Duck Bay. The climb took ___ minutes.",
   "close": "Worth the climb? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Ye wo view hai jiske liye sab chadhte hain.",
-  "vo_hi": "Island 8 pe Sail Rock. Chhoti si khadi chadhai, aur neeche Donald Duck Bay.",
+  "vo_hi": "Island 8 pe Sail Rock. Chhoti si khadi chadhai, aur neeche Donald Duck Bay. Chadhne mein ___ minute lage.",
   "close_hi": "Worth the climb? ___."
  },
  {
@@ -1133,7 +1164,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "Renting a scooter in Phuket. The shop asked for: ___. Rent ₹___ a day, deposit ₹___.\nHere's the rule: Thailand accepts India's International Driving Permit, but it must show the two-wheeler category, along with your Indian licence. And a helmet, always.\nWithout it, you're riding unlicensed, and your insurance may not cover you.\n[FEEL: your honest view after seeing how people ride here]",
+  "ws_hi": "Phuket mein scooter rent karna. Shop ne maanga: ___. Rent ₹___ per day, deposit ₹___.\nRule ye hai: Thailand India ka International Driving Permit maanta hai, par usme two-wheeler category honi chahiye, saath mein Indian licence. Aur helmet hamesha.\nUske bina aap bina licence chala rahe ho, aur insurance cover nahi karega.\n[FEEL: yahan logon ko chalate dekh ke sach mein kya laga]"
  },
  {
   "id": 26,
@@ -1146,20 +1179,20 @@ var SHORTS = [
    "Statue reveal",
    "View over the bays"
   ],
-  "prep": "Shoulders and knees covered.",
+  "prep": "Shoulders and knees covered. It reopened in March 2026 after a long closure: check it's open on the day.",
   "series": "worth",
   "sub": "Worth it? #10",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "The Buddha sitting above Phuket.",
-  "vo": "Big Buddha. We got up here by ___. The view: ___.",
+  "vo": "Phuket's Big Buddha: 45 metres tall, covered in white Burmese marble, on top of Nakkerd Hill. You can see it from much of southern Phuket. We got up by ___.",
   "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Phuket ke upar baithe Buddha.",
-  "vo_hi": "Big Buddha. Upar tak ___ se aaye. View: ___.",
+  "vo_hi": "Phuket ke Big Buddha: 45 metre oonche, safed Burmese marble se dhake, Nakkerd Hill ke upar. Dakshin Phuket ke bade hisse se dikhte hain. Hum ___ se upar aaye.",
   "close_hi": "Worth it? ___, kyunki ___."
  },
  {
@@ -1179,14 +1212,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "Phuket's Wat Chalong in 30 seconds.",
-  "vo": "(Music only. On-screen text: Wat Chalong, Phuket.)",
+  "vo": "Wat Chalong honours two monks, Luang Pho Chaem and Luang Pho Chuang. During the tin miners' uprising of 1876, Luang Pho Chaem refused to leave his temple, and the monks used herbal medicine to help the injured.",
   "close": "Worth it? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Phuket ka Wat Chalong, 30 second mein.",
-  "vo_hi": "(Music only. Text: Wat Chalong, Phuket.)",
+  "vo_hi": "Wat Chalong do monks ko samarpit hai, Luang Pho Chaem aur Luang Pho Chuang. 1876 mein tin miners ke vidroh ke waqt Luang Pho Chaem ne mandir chhodne se mana kar diya, aur monks ne jadi-bootiyon se ghayalon ka ilaaj kiya.",
   "close_hi": "Worth it? ___."
  },
  {
@@ -1256,7 +1289,9 @@ var SHORTS = [
    "Ye jagah kya hai: ek line",
    "India connection: kahani sunao (30–40 sec)",
    "Mujhe dekh ke kya laga: personal reaction"
-  ]
+  ],
+  "ws": "We're at ___, an Indian restaurant in Patong.\nPhuket's history already had Indians in it: during the tin-mining era, Indians were among the people who settled on this island.\nI asked the owner why he came to Thailand. He said: ___.\nThe dish: ___, ₹___.\n[FEEL: what it felt like to taste home this far away]",
+  "ws_hi": "Hum ___ pe hain, Patong mein ek Indian restaurant.\nPhuket ke itihaas mein Indians pehle se hain: tin-mining ke zamaane mein is dweep pe basne walon mein Indians bhi the.\nMaine owner se pucha Thailand kyun aaye. Unhone kaha: ___.\nDish: ___, ₹___.\n[FEEL: itni door ghar ka swaad mil ke kaisa laga]"
  },
  {
   "id": 30,
@@ -1299,7 +1334,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "Phuket to Krabi. We went by ___. It took ___ hours and cost ₹___ per person.\nThe other option is ___, which costs about ₹___.\n[FEEL: how the journey felt]\nMy suggestion: ___.",
+  "ws_hi": "Phuket se Krabi. Hum ___ se gaye. ___ ghante lage, ₹___ per person.\nDoosra option ___ hai, lagbhag ₹___ ka.\n[FEEL: safar kaisa raha]\nMera suggestion: ___."
  },
  {
   "id": 31,
@@ -1342,7 +1379,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "This is Krabi Town's weekend night market, the Walking Street. Only Friday to Sunday, 5 to 10 pm, and this is where locals actually eat.\nWe had ___ for ₹___, ___ for ₹___. For vegetarians: ___.\nTotal for 4 of us: ₹___.\n[FEEL: the best bite of the night]",
+  "ws_hi": "Ye Krabi Town ka weekend night market hai, Walking Street. Sirf Friday se Sunday, shaam 5 se 10, aur yahan local log sach mein khaate hain.\nHumne khaaya ___ ₹___ mein, ___ ₹___ mein. Vegetarians ke liye: ___.\n4 logon ka total: ₹___.\n[FEEL: aaj raat ka sabse best bite]"
  },
  {
   "id": 32,
@@ -1384,7 +1423,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is Railay. It's actually on the mainland, but limestone cliffs cut it off, so the only way in is by boat.\nThe longtail from Ao Nang cost ₹___ and took ___ minutes.\nRailay is also famous for rock climbing: there are more than 600 climbing routes on these cliffs.\n[FEEL: what arriving by boat between these cliffs felt like]\nWorth it? ___.",
+  "ws_hi": "Ye Railay hai. Ye asal mein mainland pe hai, par limestone cliffs ne raasta kaat diya, isliye sirf boat se aa sakte ho.\nAo Nang se longtail ₹___ ki thi, ___ minute lage.\nRailay rock climbing ke liye bhi famous hai: in cliffs pe 600 se zyada climbing routes hain.\n[FEEL: in cliffs ke beech boat se pahunchna kaisa laga]\nWorth it? ___."
  },
  {
   "id": 33,
@@ -1403,14 +1444,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "A beach no road can reach.",
-  "vo": "Railay. Cliffs, ___, ___.",
+  "vo": "Railay. No roads reach it, so there are no cars here, only boats and footpaths. Cliffs, ___, ___.",
   "close": "Worth a full day? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Ek beach jahan koi road nahi pahunchti.",
-  "vo_hi": "Railay. Cliffs, ___, ___.",
+  "vo_hi": "Railay. Yahan koi road nahi pahunchti, isliye gaadi nahi, sirf boat aur paidal raaste. Cliffs, ___, ___.",
   "close_hi": "Worth a full day? ___."
  },
  {
@@ -1480,7 +1521,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "Tiger Cave Temple, 1,260 steps, some of them knee-high.\nIn 1975, a monk named Ajahn Jumnean came to meditate in a cave down there, and saw tigers roaming around it. That's how the temple got its name. You can still see marks in the cave that look like tiger paw prints.\nIt took us ___ minutes to climb.\n[FEEL: what you felt at the top]\nWorth it? ___.",
+  "ws_hi": "Tiger Cave Temple, 1,260 seedhiyan, kuch ghutne jitni oonchi.\n1975 mein Ajahn Jumnean naam ke ek monk neeche ek gufa mein dhyan karne aaye, aur unhone gufa ke aas-paas sher ghoomte dekhe. Isi se mandir ka naam pada. Gufa mein aaj bhi sher ke panje jaise nishaan dikhte hain.\nChadhne mein ___ minute lage.\n[FEEL: upar pahunch ke kya mehsoos hua]\nWorth it? ___."
  },
  {
   "id": 36,
@@ -1522,7 +1565,9 @@ var SHORTS = [
    "Kya liya, kitne ka (screen pe bhi likhna)",
    "India mein yahi cheez kitne ki hoti",
    "Paisa bachane ka ek tip"
-  ]
+  ],
+  "ws": "Krabi to Koh Lanta. The minivan drives to Ban Hua Hin pier, then rolls straight onto a car ferry. You stay inside.\nThe crossing itself is short. The whole trip took us ___ hours and cost ₹___ per person.\n[FEEL: easy or a headache?]",
+  "ws_hi": "Krabi se Koh Lanta. Minivan Ban Hua Hin pier tak jaati hai, phir seedhe car ferry pe chadh jaati hai. Aap andar hi baithe rehte ho.\nFerry ka hissa chhota hai. Poora safar ___ ghante ka, ₹___ per person.\n[FEEL: aasaan tha ya headache?]"
  },
  {
   "id": 37,
@@ -1564,7 +1609,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is Koh Lanta. Its first people were the Urak Lawoi, sea people who sailed these islands for centuries.\nLater it became a trading stop, with Chinese merchants and Muslim fishing families. Today it's still much quieter than Phuket.\n[FEEL: what the quiet felt like after Phuket and Krabi]\nI think a lot of Indians skip this island. Worth it? ___.",
+  "ws_hi": "Ye Koh Lanta hai. Iske pehle log Urak Lawoi the, samundar ke log jo sadiyon se in dweepon pe naav chalate the.\nBaad mein ye trading ka padaav bana, Chinese vyapari aur Muslim machhuare parivaar ke saath. Aaj bhi Phuket se kaafi shaant hai.\n[FEEL: Phuket aur Krabi ke baad ye shaanti kaisi lagi]\nMujhe lagta hai bahut Indians ye island skip karte hain. Worth it? ___."
  },
  {
   "id": 38,
@@ -1583,14 +1630,14 @@ var SHORTS = [
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
   "open": "A town standing on water.",
-  "vo": "Lanta Old Town. Houses on stilts, ___.",
+  "vo": "Lanta Old Town, Ban Si Raya, was the island's first port. Chinese, Muslim, Thai Buddhist and Urak Lawoi families have lived side by side here for generations, in wooden houses on stilts.",
   "close": "Worth it? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
   "hb": null,
   "open_hi": "Ek town jo paani pe khada hai.",
-  "vo_hi": "Lanta Old Town. Stilts pe ghar, ___.",
+  "vo_hi": "Lanta Old Town, Ban Si Raya, dweep ka pehla bandargah tha. Yahan Chinese, Muslim, Thai Buddhist aur Urak Lawoi parivaar peedhiyon se saath rehte aaye hain, stilts pe bane lakdi ke gharon mein.",
   "close_hi": "Worth it? ___."
  },
  {
@@ -1654,7 +1701,9 @@ var SHORTS = [
    "Har jagah ka ek-line verdict",
    "Kisko kahan rukna chahiye: couples / family / budget",
    "Mera final pick aur kyun"
-  ]
+  ],
+  "ws": "Phuket, Krabi or Koh Lanta? Here's my one line on each.\nPhuket: ___. Krabi: ___. Koh Lanta: ___.\nFor couples, I'd pick ___. For families, ___. On a budget, ___.\n[FEEL: which one you'd go back to, and why]",
+  "ws_hi": "Phuket, Krabi ya Koh Lanta? Har ek pe meri ek line.\nPhuket: ___. Krabi: ___. Koh Lanta: ___.\nCouples ke liye ___. Family ke liye ___. Budget pe ___.\n[FEEL: kahan wapas jaoge, aur kyun]"
  },
  {
   "id": 41,
@@ -1697,7 +1746,9 @@ var SHORTS = [
    "Kahan hoon, yahan tak kaise aaye, kitna laga",
    "Kya accha laga, kya nahi",
    "Kisko jaana chahiye, kisko skip karna chahiye"
-  ]
+  ],
+  "ws": "This is Mai Khao, Phuket's longest beach, about 11 km, right next to the airport's runway.\nFrom December to April, the wind makes planes land from the sea side, so they come in right over the beach.\nThey come every few minutes.\n[FEEL: the first time one roared over your head]\nWorth the trip north? ___.",
+  "ws_hi": "Ye Mai Khao hai, Phuket ka sabse lamba beach, lagbhag 11 km, airport ke runway ke bilkul paas.\nDecember se April tak hawa ki wajah se planes samundar ki taraf se land karte hain, isliye seedhe beach ke upar se aate hain.\nHar kuch minute mein ek.\n[FEEL: pehli baar sar ke upar se plane guzra tab kaisa laga]\nUttar tak aana worth it? ___."
  },
  {
   "id": 42,
@@ -1733,7 +1784,9 @@ var SHORTS = [
    "Total number pehle bolo",
    "Category-wise breakdown (receipts dikhao)",
    "Kahan paisa bacha sakte the"
-  ]
+  ],
+  "ws": "12 days in Thailand, 4 of us. The total: ₹___ per person.\nFlights ₹___, hotels ₹___, food ₹___, tours ₹___, transport ₹___, shopping ₹___.\nWhere we could have saved: ___.\n[FEEL: was it worth every rupee?]",
+  "ws_hi": "Thailand mein 12 din, hum 4 log. Total: ₹___ per person.\nFlights ₹___, hotels ₹___, khaana ₹___, tours ₹___, transport ₹___, shopping ₹___.\nKahan bacha sakte the: ___.\n[FEEL: har rupaya worth it tha?]"
  },
  {
   "id": 43,
@@ -1768,7 +1821,9 @@ var SHORTS = [
    "5 cheezein jo worth nahi thi",
    "Humari 3 galtiyan",
    "Agli baar kya karte"
-  ]
+  ],
+  "ws": "5 things in Thailand that weren't worth it: 1 ___, 2 ___, 3 ___, 4 ___, 5 ___.\nAnd 3 mistakes we made: ___, ___, ___.\n[FEEL: what you'd tell a friend going next month]",
+  "ws_hi": "Thailand mein 5 cheezein jo worth nahi thi: 1 ___, 2 ___, 3 ___, 4 ___, 5 ___.\nAur humari 3 galtiyan: ___, ___, ___.\n[FEEL: agle mahine jaane wale dost ko kya bologe]"
  },
  {
   "id": 44,
@@ -1802,10 +1857,11 @@ var SHORTS = [
    "Ye safar kyun kiya: India, abroad",
    "Sabse surprising connection kaunsa tha",
    "Ek Buddhist desh ne Hindu kahaniyan zinda rakhi hain: kaisa laga (respectful rehna, India vs Thailand ranking nahi)"
-  ]
+  ],
+  "ws": "I came to Thailand looking for India.\nI found it at the airport: the Samudra Manthan. At Wat Arun: Aruna and Indra. At the Erawan Shrine: Brahma. At Wat Pho: the Ramayana. At the Giant Swing: Brahmins with roots in Rameswaram. And Airavata, standing 29 metres tall.\nI didn't expect a Buddhist country to keep our stories this alive: in its temples, its streets, even its royal ceremonies.\n[FEEL: the moment that surprised you most, and what this trip meant to you]",
+  "ws_hi": "Main Thailand mein India dhoondhne aaya tha.\nAirport pe mila: Samudra Manthan. Wat Arun pe: Aruna aur Indra. Erawan Shrine pe: Brahma ji. Wat Pho pe: Ramayana. Giant Swing pe: Rameswaram se jude Brahmin. Aur 29 metre ooncha Airavata.\nSocha nahi tha ki ek Buddhist desh humari kahaniyan itni zinda rakhega: mandiron mein, galiyon mein, royal ceremonies tak mein.\n[FEEL: sabse surprising pal kaunsa tha, aur ye safar aapke liye kya tha]"
  }
 ];
-
 var NIGHTLY = [
   "Log today's total spend in ₹",
   "Photos of every price tag / receipt saved",
@@ -1940,8 +1996,18 @@ function sayBox(s,k){
   return '<button class="say'+(k==="vo"?' vo':'')+'" data-tr="'+key+'">'+q+'<span class="trh">'+(on?'Hide Hinglish \u25B4':'Tap for Hinglish \u25BE')+'</span></button>'+
          (on&&hi?'<div class="tr">'+esc(hi)+'</div>':'');
 }
+function scriptHtml(txt){
+  return txt.split("\n").map(function(l){
+    var m=l.match(/^\[FEEL: (.*)\]$/);
+    if(m) return '<p class="feel">\u2764 Your turn: '+esc(m[1])+'</p>';
+    return '<p class="ln">'+esc(l)+'</p>';}).join("");
+}
 function walkBox(s){
   var key=s.id+"_walk", on=!!trOpen[key];
+  if(s.ws){
+    return '<button class="saylist" data-tr="'+key+'">'+scriptHtml(s.ws)+'<span class="trh">'+(on?'Hide Hinglish \u25B4':'Tap for Hinglish \u25BE')+'</span></button>'+
+      (on?'<div class="tr">'+scriptHtml(s.ws_hi)+'</div>':'');
+  }
   return '<button class="saylist" data-tr="'+key+'"><ol class="pts">'+s.walk.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><span class="trh">'+(on?'Hide Hinglish \u25B4':'Tap for Hinglish \u25BE')+'</span></button>'+
          (on&&s.walk_hi?'<div class="tr"><ol class="pts">'+s.walk_hi.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol></div>':'');
 }
@@ -1962,9 +2028,9 @@ function stepsFor(s){
     body:'<p class="tip">'+ctip+'</p>'+sayBox(s,"close")+''});
   if(s.walk){
     if(s.sitdown) out.push({k:"walk",t:"Sit-down take for the long video",speak:true,bd:[["bsp","Speak"],["bh","Horizontal"],["blt","S25 on tripod"]],
-      body:'<p class="tip">Sit, phone sideways on the tripod at eye level. 2–4 min. Don’t read: cover these points in order.</p>'+walkBox(s)+''});
+      body:'<p class="tip">Sit, phone sideways on the tripod at eye level. 2–4 min. '+(s.ws?'Read the script once, then say it in your own words. Fill the ___ on the spot. At \u2764 speak from the heart.':'Don’t read: cover these points in order.')+'</p>'+walkBox(s)+''});
     else out.push({k:"walk",t:"Walk-and-talk for the long video",speak:true,bd:[["bsp","Speak"],["bh","Horizontal"],["blt","Friend: iPhone 17"]],
-      body:'<p class="tip">Best: your friend films you on the iPhone 17, held sideways, walking a step ahead of you. Without them: S25 sideways at arm’s length. 60–90 sec, walking slowly with the place behind you. Don’t read: hit these 3 points in order.</p>'+walkBox(s)+'<p class="tip" style="margin-top:8px">Goes into '+esc(s.feeds)+'.</p>'});
+      body:'<p class="tip">Best: your friend films you on the iPhone 17, held sideways, walking a step ahead of you. Without them: S25 sideways at arm’s length. 60–90 sec, walking slowly with the place behind you. '+(s.ws?'Read the script once, then say it in your own words. Fill the ___ on the spot. At \u2764 speak from the heart.':'Don’t read: hit these 3 points in order.')+'</p>'+walkBox(s)+'<p class="tip" style="margin-top:8px">Goes into '+esc(s.feeds)+'.</p>'});
   }
   if(!s.sitdown) out.push({k:"amb",t:"10 sec of natural sound",bd:[["bv","Vertical"],["blt","S25"],["blt","Silence"]],
     body:'<p class="tip">Hold the phone still for 10 sec while nobody talks. It goes under your voice-over.</p>'});
