@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Thai Shorts">
+<title>Thailand Shorts</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{
+  --bg:#ffffff;--card:#f4f4f1;--line:#e4e4df;--text:#141414;--mut:#6f6f6a;--sub:#3d3d3a;
+  --lime:#c6ff00;--acc:#4f7a00;
+  --bangkok:#D9730D;--phuket:#1F6FD1;--krabi:#2E8B3E;--lanta:#7A5AF0;
+  --india:#D46A00;--prices:#0E8F80;--mistakes:#D23A3A;--other:#6b6b66;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 84px);max-width:560px;margin:0 auto}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+.mut{color:var(--mut)}.small{font-size:13px}
+.hidden{display:none!important}
+/* day strip */
+.days{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 14px;padding:0 16px}
+.days::-webkit-scrollbar{display:none}
+.day{flex:0 0 46px;text-align:center;padding:6px 0 7px;border-radius:9px 9px 0 0;border-bottom:3px solid;color:var(--sub)}
+.day .dw{font-size:11px;color:var(--mut)}
+.day .dn{font-size:16px;font-weight:600}
+.day .dd{display:block;height:5px;margin-top:3px}
+.day .dd i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc)}
+.day.sel{background:var(--lime);color:#0b0b0b}
+.day.sel .dw{color:#0b0b0b}
+.day.sel .dd i{background:#0b0b0b}
+.city{font-size:24px;font-weight:600;margin:0}
+.sub{margin:2px 0 14px}
+/* up next */
+.next{border:1.5px solid var(--acc);background:#fafdf0;border-radius:14px;padding:14px;margin-bottom:18px}
+.next .lbl{color:var(--acc);font-size:12px;font-weight:600;letter-spacing:.02em}
+.next h2{font-size:19px;margin:4px 0 4px;font-weight:600}
+.next ul{margin:8px 0 0;padding-left:18px;color:var(--sub);font-size:14px}
+.big{display:block;width:100%;background:var(--lime);color:#0b0b0b;border-radius:11px;padding:12px;font-weight:700;font-size:16px;margin-top:12px;text-align:center}
+.ghost{display:block;width:100%;background:#fff;border:1px solid #cfcfca;border-radius:11px;padding:11px;text-align:center;margin-top:8px;color:var(--sub)}
+.tag{font-size:12px;font-weight:600}
+/* rows */
+.sec{font-size:12px;color:var(--mut);margin:0 0 4px;text-transform:uppercase;letter-spacing:.06em}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-left:4px solid;padding:11px 12px;margin-bottom:8px}
+.row .txt{flex:1;min-width:0}
+.row .t{font-size:15px}
+.row .ch{color:var(--mut);font-size:20px}
+.st{width:26px;height:26px;border-radius:50%;border:2px solid var(--acc);background:#fff;flex-shrink:0;position:relative}
+.st.s1{background:linear-gradient(90deg,var(--lime) 50%,transparent 50%)}
+.st.s2{background:var(--lime)}
+.st.s2::after{content:"";position:absolute;left:8px;top:4px;width:6px;height:11px;border:solid #0b0b0b;border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mut);margin:14px 0 0;flex-wrap:wrap}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend .st{width:14px;height:14px;border-width:1.5px}
+.legend .st.s2::after{display:none}
+/* detail */
+.back{color:var(--mut);margin-bottom:12px;font-size:14px}
+.detail h2{font-size:21px;margin:6px 0 4px;font-weight:600}
+.h{font-size:12px;color:var(--mut);margin:18px 0 6px;text-transform:uppercase;letter-spacing:.06em}
+.chk{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.box{width:20px;height:20px;border:1.5px solid #9a9a94;background:#fff;border-radius:5px;flex-shrink:0;margin-top:1px;display:flex;align-items:center;justify-content:center;color:#0b0b0b;font-size:14px;font-weight:700}
+.chk.on .box{background:var(--lime);border-color:var(--acc)}
+.chk.on .lt{color:var(--mut);text-decoration:line-through}
+.para{color:var(--sub);font-size:14px}
+textarea{width:100%;min-height:80px;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:14px;resize:vertical}
+.btns{display:flex;gap:8px;margin-top:16px}
+.btns button{flex:1;margin-top:0}
+.done{background:#fafdf0;border:1.5px solid var(--acc);color:var(--acc)}
+/* checklist */
+.prog{background:var(--card);padding:10px 12px;margin-bottom:8px;border-left:4px solid}
+.prog .top{display:flex;justify-content:space-between;font-size:14px}
+.bar{height:6px;background:#e4e4df;border-radius:3px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%}
+.note{font-size:13px;margin-top:8px;min-height:18px}
+.ok{color:var(--acc)}.acc{color:var(--acc)}.star{color:#B8860B}.err{color:var(--mistakes)}
+.link{color:var(--acc);font-size:14px;padding:8px 0;display:inline-block;margin-right:18px}
+/* nav */
+nav{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.97);border-top:1px solid var(--line);display:flex;justify-content:center;padding:8px 0 calc(env(safe-area-inset-bottom) + 8px)}
+nav button{flex:0 1 180px;text-align:center;color:var(--mut);font-size:12px;padding:4px 0}
+nav button svg{display:block;margin:0 auto 2px;width:24px;height:24px}
+nav button.on{color:var(--acc)}
+.empty{background:var(--card);border-radius:14px;padding:16px;margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<main id="shoot"></main>
+<main id="detail" class="hidden"></main>
+<main id="check" class="hidden"></main>
+
+<nav>
+  <button id="nav-shoot" class="on" aria-label="Shoot">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></svg>Shoot</button>
+  <button id="nav-check" aria-label="Checklist">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M3.5 6l1.5 1.5L7.5 5M3.5 12l1.5 1.5 2.5-2.5M3.5 18l1.5 1.5 2.5-2.5"/></svg>Checklist</button>
+</nav>
+
+<script>
+"use strict";
+var VERSION = "4";
+var KEY = "thailand-shorts-state";
+
+var SERIES = {
+  india:    {name:"Found India",           color:"var(--india)"},
+  prices:   {name:"Real prices in ₹", color:"var(--prices)"},
+  mistakes: {name:"Mistakes Indians make", color:"var(--mistakes)"},
+  other:    {name:"Cinematic + other",     color:"var(--other)"}
+};
+var CITY = {
+  Bangkok:{color:"var(--bangkok)"}, Phuket:{color:"var(--phuket)"},
+  Krabi:{color:"var(--krabi)"}, "Koh Lanta":{color:"var(--lanta)"}
+};
+/* where you sleep each night (strip colour) and the header label */
+var DAYS = [
+ {
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "label": "Bangkok"
+ },
+ {
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "label": "Bangkok"
+ },
+ {
+  "d": "2026-12-14",
+  "city": "Bangkok",
+  "label": "Bangkok"
+ },
+ {
+  "d": "2026-12-15",
+  "city": "Phuket",
+  "label": "Bangkok → Phuket"
+ },
+ {
+  "d": "2026-12-16",
+  "city": "Phuket",
+  "label": "Phuket · Similan day"
+ },
+ {
+  "d": "2026-12-17",
+  "city": "Phuket",
+  "label": "Phuket"
+ },
+ {
+  "d": "2026-12-18",
+  "city": "Krabi",
+  "label": "Phuket → Krabi"
+ },
+ {
+  "d": "2026-12-19",
+  "city": "Krabi",
+  "label": "Krabi · Railay day"
+ },
+ {
+  "d": "2026-12-20",
+  "city": "Koh Lanta",
+  "label": "Krabi → Koh Lanta"
+ },
+ {
+  "d": "2026-12-21",
+  "city": "Koh Lanta",
+  "label": "Koh Lanta"
+ },
+ {
+  "d": "2026-12-22",
+  "city": "Phuket",
+  "label": "Koh Lanta → Phuket"
+ },
+ {
+  "d": "2026-12-23",
+  "city": "Phuket",
+  "label": "Phuket · Mai Khao"
+ },
+ {
+  "d": "2026-12-24",
+  "city": "Phuket",
+  "label": "Flying home"
+ }
+];
+
+/* the 44 Shorts, in the order you'll reach each spot. star = must-film */
+var SHORTS = [
+ {
+  "id": 1,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "Suvarnabhumi Airport",
+  "hook": "This airport's name is Sanskrit",
+  "shots": [
+   "Airport name signage",
+   "Samudra Manthan sculpture: wide + slow pan",
+   "You saying the hook to camera"
+  ],
+  "prep": "Learn what Suvarna + bhumi means. The sculpture may be in departures only; if you can't reach it, use signage + explainer.",
+  "series": "india",
+  "sub": "Found India #1",
+  "feeds": "#17 India in Thailand",
+  "star": true
+ },
+ {
+  "id": 2,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "Wat Paknam",
+  "hook": "Wat Paknam's giant Buddha",
+  "shots": [
+   "Buddha reveal from a distance",
+   "Walk-up shot",
+   "Scale shot with people",
+   "You to camera"
+  ],
+  "prep": "Shoulders and knees covered.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 3,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "Wat Arun",
+  "hook": "A Thai temple named after a Hindu god",
+  "shots": [
+   "River / ferry POV",
+   "Spire close-up",
+   "Thotsakan (Ravana) guardian statues",
+   "You at the temple"
+  ],
+  "prep": "Verify the Aruna name origin before posting. Shoulders and knees covered.",
+  "series": "india",
+  "sub": "Found India #2",
+  "feeds": "#17 India in Thailand; #18 Hindu gods",
+  "star": true
+ },
+ {
+  "id": 4,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "Erawan Shrine (by CentralWorld)",
+  "hook": "Thai people pray to Brahma",
+  "shots": [
+   "Four-faced statue wide",
+   "Dancers",
+   "Garlands",
+   "You to camera from the side"
+  ],
+  "prep": "Don't block worshippers. Short clips only.",
+  "series": "india",
+  "sub": "Found India #3",
+  "feeds": "#18 Hindu gods in Bangkok",
+  "star": true
+ },
+ {
+  "id": 5,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "Chao Phraya Sky Park",
+  "hook": "Wat Arun at sunset from a bridge park",
+  "shots": [
+   "Walking onto the park",
+   "Wat Arun across the water at sunset",
+   "Sunset timelapse"
+  ],
+  "prep": "Open 5am–8pm, free. The Thonburi-side viewpoint faces Wat Arun. Small tripod.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 6,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "Khao San Road, night",
+  "hook": "Khao San Road in ₹",
+  "shots": [
+   "Street wide at night",
+   "4–5 prices on screen (food, drinks, massage)",
+   "Reactions"
+  ],
+  "prep": "Phone strap on; watch your belongings.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost; #8 Bangkok in 3 days",
+  "star": true
+ },
+ {
+  "id": 7,
+  "d": "2026-12-12",
+  "city": "Bangkok",
+  "spot": "7-Eleven near hotel",
+  "hook": "7-Eleven haul in ₹",
+  "shots": [
+   "Store entrance",
+   "6–8 items with price-tag close-ups",
+   "Toastie being heated",
+   "Taste reactions from all 4"
+  ],
+  "prep": "Note the THB → ₹ rate you actually paid.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost breakdown",
+  "star": false
+ },
+ {
+  "id": 8,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "Chatuchak Weekend Market",
+  "hook": "What ₹2,000 buys at Chatuchak",
+  "shots": [
+   "Entry gate",
+   "Walking B-roll",
+   "Every purchase + price",
+   "One bargaining clip",
+   "Final haul flat-lay"
+  ],
+  "prep": "Sat/Sun only, 9am–6pm: today is your last chance. Go at 9. Carry the budget in cash.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost breakdown",
+  "star": true
+ },
+ {
+  "id": 9,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "Wat Pho",
+  "hook": "The Ramayana in 152 marble panels",
+  "shots": [
+   "Wide of the relief wall around the ordination hall",
+   "Hanuman / Ravana panel close-ups",
+   "You pointing + hook",
+   "Reclining Buddha reveal (bonus)"
+  ],
+  "prep": "Shoulders and knees covered.",
+  "series": "india",
+  "sub": "Found India #4",
+  "feeds": "#17 India in Thailand; #19 Ramakien",
+  "star": true
+ },
+ {
+  "id": 10,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "Wat Pho massage",
+  "hook": "Wat Pho massage: price and reaction",
+  "shots": [
+   "Price board",
+   "Before / after reaction"
+  ],
+  "prep": "Ask before filming inside. Don't film other customers.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost; #8 Bangkok in 3 days",
+  "star": false
+ },
+ {
+  "id": 11,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "Giant Swing + Devasathan",
+  "hook": "Thailand's royal Brahmins came from Tamil Nadu",
+  "shots": [
+   "Giant Swing wide, low angle",
+   "Devasathan gate + shrines (exterior)",
+   "You telling the Rameswaram story"
+  ],
+  "prep": "Ask before filming inside the shrines. The Court Brahmins descend from priests from Rameswaram (per Devasathan sources); check your wording.",
+  "series": "india",
+  "sub": "Found India #5",
+  "feeds": "#17 India in Thailand; #18 Hindu gods",
+  "star": true
+ },
+ {
+  "id": 12,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "Ride to ICONSIAM",
+  "hook": "Tuk-tuk quote vs Grab fare",
+  "shots": [
+   "Negotiation audio",
+   "Quoted price on screen",
+   "Grab price on screen"
+  ],
+  "prep": "Check the Grab fare first as the benchmark.",
+  "series": "mistakes",
+  "sub": "Mistakes Indians make #1",
+  "feeds": "#9 Scams",
+  "star": false
+ },
+ {
+  "id": 13,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "ICONSIAM",
+  "hook": "ICONSIAM in ₹",
+  "shots": [
+   "Mall wide",
+   "3–4 prices on screen",
+   "Food hall"
+  ],
+  "prep": "Skip if you're running late: lowest-value stop today.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost breakdown",
+  "star": false
+ },
+ {
+  "id": 14,
+  "d": "2026-12-13",
+  "city": "Bangkok",
+  "spot": "Asiatique + dinner cruise",
+  "hook": "Dinner cruise: worth the ₹?",
+  "shots": [
+   "Boarding",
+   "Food",
+   "Night skyline from the boat",
+   "Price on screen"
+  ],
+  "prep": "Check which pier your cruise leaves from.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost; #8 Bangkok in 3 days",
+  "star": true
+ },
+ {
+  "id": 15,
+  "d": "2026-12-14",
+  "city": "Bangkok",
+  "spot": "Erawan Museum",
+  "hook": "Indra's elephant is standing in Thailand",
+  "shots": [
+   "Three-headed elephant: wide reveal",
+   "Low-angle hero shot",
+   "Interior",
+   "You explaining Airavata"
+  ],
+  "prep": "Go here first; with the Ancient City it's a 9am–7pm day.",
+  "series": "india",
+  "sub": "Found India #6",
+  "feeds": "#17 India in Thailand; #18 Hindu gods",
+  "star": true
+ },
+ {
+  "id": 16,
+  "d": "2026-12-14",
+  "city": "Bangkok",
+  "spot": "Ancient City (Muang Boran)",
+  "hook": "All of Thailand in one park",
+  "shots": [
+   "Bike / cart POV",
+   "3–4 replica landmarks",
+   "Wide establishing shots"
+  ],
+  "prep": "Rent a bike or cart: it's huge. Little shade: hat + water.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": true
+ },
+ {
+  "id": 17,
+  "d": "2026-12-14",
+  "city": "Bangkok",
+  "spot": "Club, night",
+  "hook": "A Bangkok night out in ₹",
+  "shots": [
+   "Entry price",
+   "Drink prices",
+   "Crowd wide (no close-up faces)"
+  ],
+  "prep": "Phone strap; keep it short.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#1 Cost; #8 Bangkok in 3 days",
+  "star": false
+ },
+ {
+  "id": 18,
+  "d": "2026-12-15",
+  "city": "Bangkok",
+  "spot": "Lumphini Park, early",
+  "hook": "Bangkok's park full of giant lizards",
+  "shots": [
+   "Monitor lizard close-up (keep your distance)",
+   "Joggers",
+   "Skyline over the lake"
+  ],
+  "prep": "Verify the lizards are still there. Don't approach them.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 19,
+  "d": "2026-12-15",
+  "city": "Bangkok",
+  "spot": "Hotel / airport",
+  "hook": "3 days in Bangkok for 4 Indians: total ₹",
+  "shots": [
+   "Talking head",
+   "Receipts montage",
+   "Final number"
+  ],
+  "prep": "Have the daily ₹ totals ready.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#8 Bangkok in 3 days",
+  "star": true
+ },
+ {
+  "id": 20,
+  "d": "2026-12-15",
+  "city": "Phuket",
+  "spot": "Phuket Old Town, evening",
+  "hook": "Phuket Old Town in 30 seconds",
+  "shots": [
+   "Colourful shophouses",
+   "Slow walking shots",
+   "No talking, music only"
+  ],
+  "prep": "Go around golden hour.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": true
+ },
+ {
+  "id": 21,
+  "d": "2026-12-16",
+  "city": "Phuket",
+  "spot": "Similan tour: speedboat + water",
+  "hook": "Similan water in 30 seconds",
+  "shots": [
+   "Speedboat POV",
+   "Top-down water clarity from the deck",
+   "Underwater clip",
+   "Beach wide"
+  ],
+  "prep": "Waterproof phone pouch. Check the park fee is in the tour price.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#5 Similan",
+  "star": true
+ },
+ {
+  "id": 22,
+  "d": "2026-12-16",
+  "city": "Phuket",
+  "spot": "Similan tour",
+  "hook": "What a Similan day trip actually costs",
+  "shots": [
+   "Price on screen",
+   "What's included (lunch, gear, park fee)",
+   "What isn't included"
+  ],
+  "prep": "Keep the booking receipt.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#5 Similan",
+  "star": true
+ },
+ {
+  "id": 23,
+  "d": "2026-12-16",
+  "city": "Phuket",
+  "spot": "Similan tour",
+  "hook": "First time snorkelling: raw",
+  "shots": [
+   "Gearing up",
+   "First face-in-water",
+   "Honest reaction"
+  ],
+  "prep": "Ask a friend to film you.",
+  "series": "other",
+  "sub": "First-timer",
+  "feeds": "#13 Snorkel/scuba",
+  "star": false
+ },
+ {
+  "id": 24,
+  "d": "2026-12-16",
+  "city": "Phuket",
+  "spot": "Similan: Sail Rock viewpoint",
+  "hook": "The view everyone climbs for",
+  "shots": [
+   "Climb clip",
+   "Reveal at the top",
+   "360 pan"
+  ],
+  "prep": "Depends on the tour stopping there.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#5 Similan",
+  "star": false
+ },
+ {
+  "id": 25,
+  "d": "2026-12-17",
+  "city": "Phuket",
+  "spot": "Scooter rental shop",
+  "hook": "Renting a scooter in Phuket as an Indian",
+  "shots": [
+   "Shop",
+   "Documents asked",
+   "Helmet",
+   "Price",
+   "First ride"
+  ],
+  "prep": "Verify licence/IDP and insurance rules before going.",
+  "series": "mistakes",
+  "sub": "Mistakes Indians make #2",
+  "feeds": "#14 Scooter",
+  "star": true
+ },
+ {
+  "id": 26,
+  "d": "2026-12-17",
+  "city": "Phuket",
+  "spot": "Big Buddha",
+  "hook": "Phuket's Big Buddha view",
+  "shots": [
+   "Ride-up POV",
+   "Statue reveal",
+   "View over the bays"
+  ],
+  "prep": "Shoulders and knees covered.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 27,
+  "d": "2026-12-17",
+  "city": "Phuket",
+  "spot": "Wat Chalong",
+  "hook": "Wat Chalong in 30 seconds",
+  "shots": [
+   "Main chedi wide",
+   "Details",
+   "You walking through"
+  ],
+  "prep": "Shoulders and knees covered.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 28,
+  "d": "2026-12-17",
+  "city": "Phuket",
+  "spot": "Promthep Cape, sunset",
+  "hook": "Promthep Cape sunset + today's ₹",
+  "shots": [
+   "Sunset timelapse (tripod)",
+   "Crowd wide",
+   "₹ overlay (add in edit)"
+  ],
+  "prep": "Arrive early for a spot. Confirm sunset time that day.",
+  "series": "prices",
+  "sub": "Daily ₹ counter",
+  "feeds": "#1 Cost breakdown",
+  "star": false
+ },
+ {
+  "id": 29,
+  "d": "2026-12-17",
+  "city": "Phuket",
+  "spot": "Indian restaurant, Patong",
+  "hook": "An Indian restaurant in Patong: the owner's story",
+  "shots": [
+   "Menu with prices",
+   "One dish",
+   "15-sec owner answer: ‘Why Thailand?’"
+  ],
+  "prep": "Pick the restaurant in advance and ask permission.",
+  "series": "india",
+  "sub": "Found India #7",
+  "feeds": "#21 Restaurant owners; #4 Veg food",
+  "star": true
+ },
+ {
+  "id": 30,
+  "d": "2026-12-18",
+  "city": "Krabi",
+  "spot": "Phuket → Krabi transfer",
+  "hook": "Phuket to Krabi: what we paid",
+  "shots": [
+   "Ticket",
+   "Pier or van",
+   "POV",
+   "Travel time on screen"
+  ],
+  "prep": "Note departure and arrival times.",
+  "series": "prices",
+  "sub": "Getting around",
+  "feeds": "#7 Transport",
+  "star": true
+ },
+ {
+  "id": 31,
+  "d": "2026-12-18",
+  "city": "Krabi",
+  "spot": "Krabi Town Walking Street",
+  "hook": "Krabi night market in ₹",
+  "shots": [
+   "Stalls + prices",
+   "Veg finds",
+   "Bite reactions",
+   "Stage / crowd wide"
+  ],
+  "prep": "Fri–Sun only, 5–10pm: today (Fri) works. Go early, before stalls sell out.",
+  "series": "prices",
+  "sub": "Real prices in ₹",
+  "feeds": "#4 Veg food; #1 Cost",
+  "star": true
+ },
+ {
+  "id": 32,
+  "d": "2026-12-19",
+  "city": "Krabi",
+  "spot": "Longtail boat to Railay",
+  "hook": "Longtail boat POV to Railay",
+  "shots": [
+   "Low POV near the water",
+   "Cliffs reveal",
+   "Landing"
+  ],
+  "prep": "Phone strap.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#2 Phuket vs Krabi vs Lanta",
+  "star": true
+ },
+ {
+  "id": 33,
+  "d": "2026-12-19",
+  "city": "Krabi",
+  "spot": "Railay + Phra Nang beach",
+  "hook": "Railay: a beach with no roads",
+  "shots": [
+   "Cliffs wide",
+   "Phra Nang beach",
+   "Walking path between beaches"
+  ],
+  "prep": "Check boat return times.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#2 Phuket vs Krabi vs Lanta",
+  "star": false
+ },
+ {
+  "id": 34,
+  "d": "2026-12-19",
+  "city": "Krabi",
+  "spot": "Railay lagoon trail",
+  "hook": "Railay lagoon climb: raw",
+  "shots": [
+   "Start of the trail",
+   "Rope section (only if safe)",
+   "Lagoon reveal"
+  ],
+  "prep": "Likely steep rope sections on muddy rock. Decide on the spot; camera in your bag or on a chest strap.",
+  "series": "other",
+  "sub": "First-timer",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 35,
+  "d": "2026-12-20",
+  "city": "Krabi",
+  "spot": "Tiger Cave Temple, sunrise",
+  "hook": "I climbed 1,260 steps for this",
+  "shots": [
+   "Base sign",
+   "Step clips along the way",
+   "Summit reveal + Buddha"
+  ],
+  "prep": "8 km NE of Krabi Town; 30–60 min climb. Start at sunrise, carry water, hide food from the monkeys, knees covered.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": true
+ },
+ {
+  "id": 36,
+  "d": "2026-12-20",
+  "city": "Koh Lanta",
+  "spot": "Krabi → Koh Lanta transfer",
+  "hook": "Getting to Koh Lanta: van + car ferry",
+  "shots": [
+   "Van boarding the ferry",
+   "Price",
+   "Time on screen"
+  ],
+  "prep": "Note cost and travel time.",
+  "series": "prices",
+  "sub": "Getting around",
+  "feeds": "#7 Transport",
+  "star": true
+ },
+ {
+  "id": 37,
+  "d": "2026-12-21",
+  "city": "Koh Lanta",
+  "spot": "Empty beach + coast road",
+  "hook": "The island Indians skip, and shouldn't",
+  "shots": [
+   "Empty beach wide",
+   "Scooter POV on the coast road",
+   "You to camera"
+  ],
+  "prep": "Helmet; phone mount.",
+  "series": "mistakes",
+  "sub": "Mistakes Indians make #3",
+  "feeds": "#2 Phuket vs Krabi vs Lanta",
+  "star": true
+ },
+ {
+  "id": 38,
+  "d": "2026-12-21",
+  "city": "Koh Lanta",
+  "spot": "Lanta Old Town",
+  "hook": "A town built on stilts",
+  "shots": [
+   "Stilt houses over the water",
+   "Pier",
+   "Slow pans"
+  ],
+  "prep": "Morning light.",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": false
+ },
+ {
+  "id": 39,
+  "d": "2026-12-21",
+  "city": "Koh Lanta",
+  "spot": "West-coast beach",
+  "hook": "Lanta sunset + today's ₹",
+  "shots": [
+   "Timelapse",
+   "₹ overlay (add in edit)"
+  ],
+  "prep": "Tripod.",
+  "series": "prices",
+  "sub": "Daily ₹ counter",
+  "feeds": "#1 Cost breakdown",
+  "star": false
+ },
+ {
+  "id": 40,
+  "d": "2026-12-22",
+  "city": "Koh Lanta",
+  "spot": "Anywhere",
+  "hook": "Phuket vs Krabi vs Lanta in 30 seconds",
+  "shots": [
+   "Verdict: Phuket",
+   "Verdict: Krabi",
+   "Verdict: Koh Lanta",
+   "B-roll for each"
+  ],
+  "prep": "Write the 3 verdicts before filming.",
+  "series": "other",
+  "sub": "Teaser",
+  "feeds": "#2 Phuket vs Krabi vs Lanta",
+  "star": true
+ },
+ {
+  "id": 41,
+  "d": "2026-12-23",
+  "city": "Phuket",
+  "spot": "Mai Khao beach (runway end)",
+  "hook": "Planes landing over a beach",
+  "shots": [
+   "Wide: beach + approaching plane",
+   "Plane overhead, low angle (slow-mo)",
+   "Your reaction",
+   "Group shot with a plane"
+  ],
+  "prep": "Southern end of Mai Khao, by the runway. In December planes land over the beach. Stay out of restricted areas; grip the phone (jet blast + sand).",
+  "series": "other",
+  "sub": "Cinematic",
+  "feeds": "#3 Itinerary",
+  "star": true
+ },
+ {
+  "id": 42,
+  "d": "2026-12-23",
+  "city": "Phuket",
+  "spot": "Hotel",
+  "hook": "12 days in Thailand for 4 Indians: total ₹",
+  "shots": [
+   "Talking head",
+   "Receipt pile",
+   "Final number reveal"
+  ],
+  "prep": "Finish the cost log first.",
+  "series": "other",
+  "sub": "Teaser",
+  "feeds": "#1 Cost breakdown",
+  "star": true
+ },
+ {
+  "id": 43,
+  "d": "2026-12-23",
+  "city": "Phuket",
+  "spot": "Hotel",
+  "hook": "5 mistakes we made in Thailand",
+  "shots": [
+   "Talking head",
+   "B-roll from the whole trip"
+  ],
+  "prep": "Add mistakes to your notes every day.",
+  "series": "mistakes",
+  "sub": "Mistakes Indians make",
+  "feeds": "#9 Scams",
+  "star": true
+ },
+ {
+  "id": 44,
+  "d": "2026-12-23",
+  "city": "Phuket",
+  "spot": "Edit from footage",
+  "hook": "I found India everywhere in Thailand",
+  "shots": [
+   "Montage of Found India #1–7"
+  ],
+  "prep": "",
+  "series": "india",
+  "sub": "Found India",
+  "feeds": "#17 India in Thailand",
+  "star": false
+ }
+];
+
+var NIGHTLY = [
+  "Log today's total spend in ₹",
+  "Photos of every price tag / receipt saved",
+  "One 5-second to-camera line: today's verdict",
+  "Note any mistake or scam attempt",
+  "Back up footage and clear cards"
+];
+var PACK = [
+  "Waterproof phone pouch",
+  "Small tripod",
+  "Phone strap / scooter mount",
+  "Power bank + spare Olympus batteries",
+  "Extra SD card(s)",
+  "Shirt or scarf for shoulders; long trousers (temples)"
+];
+
+/* ---------- state ---------- */
+var state = load();
+function blank(){ return {v:1,status:{},shots:{},notes:{},nightly:{},pack:{}}; }
+function load(){
+  try{
+    var raw = localStorage.getItem(KEY);
+    if(!raw) return blank();
+    var s = JSON.parse(raw);
+    var b = blank();
+    for(var k in b){ if(!s[k]) s[k]=b[k]; }
+    return s;
+  }catch(e){ return blank(); }
+}
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(state)); return true; }
+  catch(e){ return false; }
+}
+function st(id){ return state.status[id]||0; }
+
+/* ---------- helpers ---------- */
+function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+function todayISO(){ var t=new Date(); return t.getFullYear()+"-"+String(t.getMonth()+1).padStart(2,"0")+"-"+String(t.getDate()).padStart(2,"0"); }
+function dayInfo(d){ for(var i=0;i<DAYS.length;i++) if(DAYS[i].d===d) return DAYS[i]; return DAYS[0]; }
+function shortsOn(d){ return SHORTS.filter(function(s){return s.d===d;}); }
+function byId(id){ for(var i=0;i<SHORTS.length;i++) if(SHORTS[i].id===id) return SHORTS[i]; }
+function parts(d){ var p=d.split("-"); return new Date(+p[0],+p[1]-1,+p[2]); }
+var WD=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+var WDL=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+
+function defaultDay(){
+  var t = todayISO();
+  if(t < DAYS[0].d) return DAYS[0].d;
+  if(t > DAYS[DAYS.length-1].d) return DAYS[0].d;
+  return t;
+}
+var selDay = defaultDay();
+var view = "shoot";
+var openId = null;
+
+/* ---------- render: shoot ---------- */
+function renderShoot(){
+  var info = dayInfo(selDay);
+  var list = shortsOn(selDay);
+  var filmed = list.filter(function(s){return st(s.id)>=1;}).length;
+  var starLeft = list.filter(function(s){return s.star && st(s.id)===0;}).length;
+  var dn = parts(selDay);
+  var idx = DAYS.indexOf(info)+1;
+
+  var h = '<div class="days" id="days">';
+  DAYS.forEach(function(x){
+    var dx = parts(x.d), ls = shortsOn(x.d);
+    var allDone = ls.length && ls.every(function(s){return st(s.id)>=1;});
+    h += '<button class="day'+(x.d===selDay?' sel':'')+'" data-day="'+x.d+'" style="border-color:'+CITY[x.city].color+'">'+
+         '<div class="dw">'+WD[dx.getDay()]+'</div><div class="dn">'+dx.getDate()+'</div>'+
+         '<span class="dd">'+(allDone?'<i></i>':'')+'</span></button>';
+  });
+  h += '</div>';
+  h += '<h1 class="city" style="color:'+CITY[info.city].color+'">'+esc(info.label)+'</h1>';
+  h += '<div class="sub mut small">'+WDL[dn.getDay()]+', '+dn.getDate()+' Dec · Day '+idx+' of '+DAYS.length+
+       (list.length? ' · '+filmed+' of '+list.length+' filmed':'')+
+       (starLeft? ' · <span class="acc">★ '+starLeft+' must-film left</span>':'')+'</div>';
+
+  if(!list.length){
+    var backlog = SHORTS.filter(function(s){return st(s.id)<2;});
+    h += '<div class="empty"><div style="font-weight:600;margin-bottom:4px">No Shorts planned today</div>'+
+         '<div class="para">'+(backlog.length? backlog.length+' Shorts still to post. Use the flight to edit.':'Everything is posted. Safe flight.')+'</div></div>';
+    if(backlog.length){
+      h += '<div class="sec">Still to post</div>';
+      backlog.slice(0,12).forEach(function(s){ h += rowHTML(s); });
+    }
+  } else {
+    var pick = function(lv){ var a=list.filter(function(s){return st(s.id)===lv;}); return a.filter(function(s){return s.star;})[0] || a[0]; };
+    var next = pick(0);
+    var mode = "film";
+    if(!next){ next = pick(1); mode="post"; }
+    if(next){
+      var se = SERIES[next.series];
+      h += '<div class="next"><div class="lbl">'+(mode==="film"?"UP NEXT":"ALL FILMED · POST NEXT")+'</div>'+
+           '<div class="tag" style="color:'+se.color+';margin-top:6px">'+(next.star?'<span class="star">★ Must-film</span> · ':'')+esc(next.sub)+'</div>'+
+           '<h2>'+esc(next.hook)+'</h2>'+
+           '<div class="mut small">⌖ '+esc(next.spot)+'</div>'+
+           '<ul>'+next.shots.slice(0,3).map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+
+           (next.shots.length>3?'<li class="mut">+'+(next.shots.length-3)+' more</li>':'')+'</ul>'+
+           '<button class="big" data-mark="'+next.id+'" data-to="'+(mode==="film"?1:2)+'">'+(mode==="film"?"Mark filmed":"Mark posted")+'</button>'+
+           '<button class="ghost" data-open="'+next.id+'">Open details</button></div>';
+    } else {
+      h += '<div class="empty"><div style="font-weight:600" class="ok">Day done: all '+list.length+' Shorts posted.</div></div>';
+    }
+    var rest = list.filter(function(s){return !next || s.id!==next.id;});
+    if(rest.length){
+      h += '<div class="sec">'+(next?'Rest of today':'Today')+'</div>';
+      rest.forEach(function(s){ h += rowHTML(s); });
+    }
+  }
+  h += '<div class="legend"><span><span class="st"></span>To film</span><span><span class="st s1"></span>Filmed</span><span><span class="st s2"></span>Posted</span><span><span class="star">★</span>Must-film</span></div>';
+  document.getElementById("shoot").innerHTML = h;
+  var sel = document.querySelector(".day.sel");
+  if(sel) sel.scrollIntoView({inline:"center",block:"nearest"});
+}
+function rowHTML(s){
+  var se = SERIES[s.series];
+  return '<div class="row" style="border-color:'+se.color+'">'+
+    '<button class="st s'+st(s.id)+'" data-cycle="'+s.id+'" aria-label="Change status"></button>'+
+    '<button class="txt" data-open="'+s.id+'" style="text-align:left"><div class="tag" style="color:'+se.color+'">'+(s.star?'<span class="star">★</span> ':'')+esc(s.sub)+'</div>'+
+    '<div class="t">'+esc(s.hook)+'</div></button>'+
+    '<button class="ch" data-open="'+s.id+'" aria-label="Open">›</button></div>';
+}
+
+/* ---------- render: detail ---------- */
+function renderDetail(){
+  var s = byId(openId); if(!s) return;
+  var se = SERIES[s.series], status = st(s.id);
+  var done = state.shots[s.id]||[];
+  var h = '<button class="back" data-close="1">‹ Back</button>';
+  h += '<div class="detail"><div class="tag" style="color:'+se.color+'">'+(s.star?'<span class="star">★ Must-film</span> · ':'')+esc(s.sub)+'</div>';
+  h += '<h2>'+esc(s.hook)+'</h2><div class="mut small">⌖ '+esc(s.spot)+' · <span style="color:'+CITY[s.city].color+'">'+esc(s.city)+'</span></div>';
+  h += '<div class="h">Shots</div>';
+  s.shots.forEach(function(x,i){
+    h += '<button class="chk'+(done[i]?' on':'')+'" data-shot="'+i+'"><span class="box">'+(done[i]?'✓':'')+'</span><span class="lt">'+esc(x)+'</span></button>';
+  });
+  if(s.prep){ h += '<div class="h">Before you go</div><div class="para">'+esc(s.prep)+'</div>'; }
+  h += '<div class="h">Feeds long video</div><div class="para">'+esc(s.feeds)+'</div>';
+  h += '<div class="h">Notes</div><textarea id="notes" placeholder="Ticket ฿500 · clips IMG_0412–0431"></textarea>';
+  h += '<div class="btns">'+
+       '<button class="'+(status>=1?'ghost done':'big')+'" data-set="1">'+(status>=1?'Filmed ✓':'Mark filmed')+'</button>'+
+       '<button class="'+(status>=2?'ghost done':(status===1?'big':'ghost'))+'" data-set="2">'+(status>=2?'Posted ✓':'Mark posted')+'</button></div>';
+  h += '<div class="note mut small">Tap a done button again to undo.</div></div>';
+  var el = document.getElementById("detail");
+  el.innerHTML = h;
+  var ta = document.getElementById("notes");
+  ta.value = state.notes[s.id]||"";
+  ta.addEventListener("input",function(){ state.notes[s.id]=ta.value; save(); });
+}
+
+/* ---------- render: checklist ---------- */
+function renderCheck(){
+  var t = todayISO();
+  var night = state.nightly[t]||[];
+  var h = '<h1 class="city" style="margin-bottom:14px">Checklist</h1>';
+  h += '<div class="sec">Every night</div>';
+  NIGHTLY.forEach(function(x,i){
+    h += '<button class="chk'+(night[i]?' on':'')+'" data-night="'+i+'"><span class="box">'+(night[i]?'✓':'')+'</span><span class="lt">'+esc(x)+'</span></button>';
+  });
+  h += '<div class="mut small" style="margin:6px 0 20px">Clears itself each day.</div>';
+  h += '<div class="sec">Pack before 12 Dec</div>';
+  PACK.forEach(function(x,i){
+    var on = state.pack[i];
+    h += '<button class="chk'+(on?' on':'')+'" data-pack="'+i+'"><span class="box">'+(on?'✓':'')+'</span><span class="lt">'+esc(x)+'</span></button>';
+  });
+
+  var f = SHORTS.filter(function(s){return st(s.id)>=1;}).length;
+  var p = SHORTS.filter(function(s){return st(s.id)>=2;}).length;
+  var sf = SHORTS.filter(function(s){return s.star && st(s.id)>=1;}).length, sn = SHORTS.filter(function(s){return s.star;}).length;
+  h += '<div class="prog" style="border-color:#B8860B;margin-top:22px"><div class="top"><span class="star">★ Must-films</span><span class="mut">'+sf+'/'+sn+' filmed</span></div><div class="bar"><i style="width:'+Math.round(sf/sn*100)+'%;background:#B8860B"></i></div></div>';
+  h += '<div class="sec" style="margin-top:14px">Trip progress · '+f+' of '+SHORTS.length+' filmed · '+p+' posted</div>';
+  Object.keys(SERIES).forEach(function(k){
+    var ls = SHORTS.filter(function(s){return s.series===k;});
+    var ff = ls.filter(function(s){return st(s.id)>=1;}).length;
+    var pp = ls.filter(function(s){return st(s.id)>=2;}).length;
+    h += '<div class="prog" style="border-color:'+SERIES[k].color+'"><div class="top"><span style="color:'+SERIES[k].color+'">'+SERIES[k].name+'</span><span class="mut">'+ff+'/'+ls.length+' filmed · '+pp+' posted</span></div>'+
+         '<div class="bar"><i style="width:'+Math.round(ff/ls.length*100)+'%;background:'+SERIES[k].color+'"></i></div></div>';
+  });
+
+  if(installEvt){ h += '<button class="big" id="inst" style="margin-top:22px">Install app on this phone</button>'; }
+  h += '<div class="sec" style="margin-top:22px">Backup</div>';
+  h += '<div class="para">Your ticks live only on this phone. Save a backup now and then.</div>';
+  h += '<button class="link" id="exp">↓ Save backup file</button><button class="link" id="imp">↑ Restore from file</button>';
+  h += '<input type="file" id="file" accept="application/json,.json" class="hidden">';
+  h += '<div class="note" id="msg"></div>';
+  h += '<div class="mut small" style="margin-top:20px">Version '+VERSION+'</div>';
+  document.getElementById("check").innerHTML = h;
+}
+
+/* ---------- navigation ---------- */
+function show(v){
+  view = v;
+  document.getElementById("shoot").classList.toggle("hidden", v!=="shoot");
+  document.getElementById("detail").classList.toggle("hidden", v!=="detail");
+  document.getElementById("check").classList.toggle("hidden", v!=="check");
+  document.getElementById("nav-shoot").classList.toggle("on", v!=="check");
+  document.getElementById("nav-check").classList.toggle("on", v==="check");
+  if(v==="shoot") renderShoot();
+  if(v==="detail") renderDetail();
+  if(v==="check") renderCheck();
+  window.scrollTo(0,0);
+}
+function setStatus(id,to){
+  var cur = st(id);
+  state.status[id] = (cur>=to) ? to-1 : to;
+  save();
+}
+
+/* ---------- events ---------- */
+document.getElementById("nav-shoot").addEventListener("click",function(){ show("shoot"); });
+document.getElementById("nav-check").addEventListener("click",function(){ show("check"); });
+
+document.getElementById("shoot").addEventListener("click",function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.day){ selDay=b.dataset.day; renderShoot(); return; }
+  if(b.dataset.cycle){ var id=+b.dataset.cycle; state.status[id]=(st(id)+1)%3; save(); renderShoot(); return; }
+  if(b.dataset.mark){ state.status[+b.dataset.mark]=+b.dataset.to; save(); renderShoot(); return; }
+  if(b.dataset.open){ openId=+b.dataset.open; show("detail"); return; }
+});
+document.getElementById("detail").addEventListener("click",function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.close){ show("shoot"); return; }
+  if(b.dataset.shot!==undefined){
+    var arr = state.shots[openId] || (state.shots[openId]=[]);
+    var i=+b.dataset.shot; arr[i]=!arr[i]; save();
+    var y=window.scrollY; renderDetail(); window.scrollTo(0,y); return;
+  }
+  if(b.dataset.set){ setStatus(openId,+b.dataset.set); var y2=window.scrollY; renderDetail(); window.scrollTo(0,y2); }
+});
+document.getElementById("check").addEventListener("click",function(e){
+  var b = e.target.closest("button"); if(!b) return;
+  if(b.dataset.night!==undefined){
+    var t=todayISO(); var arr=state.nightly[t]||(state.nightly[t]=[]);
+    var i=+b.dataset.night; arr[i]=!arr[i];
+    for(var k in state.nightly){ if(k<t) delete state.nightly[k]; }
+    save(); renderCheck(); return;
+  }
+  if(b.dataset.pack!==undefined){ var j=+b.dataset.pack; state.pack[j]=!state.pack[j]; save(); renderCheck(); return; }
+  if(b.id==="inst" && installEvt){ installEvt.prompt(); installEvt.userChoice.then(function(){ installEvt=null; renderCheck(); }); return; }
+  if(b.id==="exp"){ exportData(); return; }
+  if(b.id==="imp"){ document.getElementById("file").click(); return; }
+});
+document.getElementById("check").addEventListener("change",function(e){
+  if(e.target.id!=="file") return;
+  var f=e.target.files[0]; if(!f) return;
+  var r=new FileReader();
+  r.onload=function(){
+    var msg=document.getElementById("msg");
+    try{
+      var s=JSON.parse(r.result);
+      if(!s || typeof s.status!=="object") throw new Error("bad");
+      var b=blank(); for(var k in b){ if(!s[k]) s[k]=b[k]; }
+      state=s; save(); renderCheck();
+      document.getElementById("msg").className="note ok"; document.getElementById("msg").textContent="Backup restored.";
+    }catch(err){ msg.className="note err"; msg.textContent="That file isn't a Thailand Shorts backup."; }
+  };
+  r.readAsText(f);
+});
+function exportData(){
+  var blob=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="thailand-shorts-backup-"+todayISO()+".json";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(a.href); },1000);
+  var m=document.getElementById("msg"); m.className="note ok"; m.textContent="Backup saved to your downloads.";
+}
+
+/* swipe between days on the Shoot screen */
+(function(){
+  var x0=null,y0=null;
+  var el=document.getElementById("shoot");
+  el.addEventListener("touchstart",function(e){ if(e.target.closest(".days")) {x0=null;return;} x0=e.touches[0].clientX; y0=e.touches[0].clientY; },{passive:true});
+  el.addEventListener("touchend",function(e){
+    if(x0===null) return;
+    var dx=e.changedTouches[0].clientX-x0, dy=e.changedTouches[0].clientY-y0; x0=null;
+    if(Math.abs(dx)<60 || Math.abs(dy)>Math.abs(dx)) return;
+    var i=DAYS.indexOf(dayInfo(selDay))+(dx<0?1:-1);
+    if(i<0||i>=DAYS.length) return;
+    selDay=DAYS[i].d; renderShoot();
+  },{passive:true});
+})();
+
+var installEvt = null;
+window.addEventListener("beforeinstallprompt",function(e){ e.preventDefault(); installEvt=e; if(view==="check") renderCheck(); });
+window.addEventListener("appinstalled",function(){ installEvt=null; if(view==="check") renderCheck(); });
+/* ask Chrome to keep this app's data even when storage runs low */
+if(navigator.storage && navigator.storage.persist){ navigator.storage.persist().catch(function(){}); }
+
+show("shoot");
+
+if("serviceWorker" in navigator){
+  window.addEventListener("load",function(){ navigator.serviceWorker.register("sw.js").catch(function(){}); });
+}
+</script>
+</body>
+</html>
