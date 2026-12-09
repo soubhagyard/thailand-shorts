@@ -123,6 +123,10 @@ nav button.on{color:var(--ink);font-weight:600}
 .quote{font-size:15px;margin:8px 0 4px;color:var(--text)}
 .glink{display:inline-block;font-size:14px;color:var(--ink);text-decoration:underline;padding:6px 0}
 .gcard{display:flex;justify-content:space-between;align-items:center;width:100%;background:var(--card);border-radius:12px;padding:13px 14px;margin-bottom:16px;text-align:left;font-weight:600}
+.say{display:block;width:100%;text-align:left;font:inherit}
+.say .trh,.saylist .trh{display:block;font-size:12px;color:var(--mut);margin-top:6px}
+.saylist{display:block;width:100%;text-align:left;font:inherit;background:#fff4f4;border-left:3px solid var(--must);padding:6px 11px 8px;margin:6px 0}
+.tr{background:var(--card);border-left:3px solid #a9a9a3;padding:8px 11px;font-size:14px;color:var(--sub);margin:-2px 0 6px}
 </style>
 </head>
 <body>
@@ -141,7 +145,7 @@ nav button.on{color:var(--ink);font-weight:600}
 
 <script>
 "use strict";
-var VERSION = "8";
+var VERSION = "10";
 var KEY = "thailand-shorts-state";
 
 var SERIES = {
@@ -233,22 +237,23 @@ var SHORTS = [
   "shots": [
    "Airport name signage",
    "Samudra Manthan sculpture: wide + slow pan",
-   "You saying the hook to camera"
+   "You saying the hook to camera",
+   "12 giant Ramakien guardians in the departure hall (Tosakan at the centre)"
   ],
-  "prep": "Learn what Suvarna + bhumi means. The sculpture may be in departures only; if you can't reach it, use signage + explainer.",
+  "prep": "The Samudra Manthan sculpture is in the middle of the 4th-floor departure (check-in) hall. You arrive on floor 2, so take the lift up to 4 before leaving. In the same hall: 12 giant Ramakien guardians, with green-faced Tosakan (Ravana) at the centre. Film them too.",
   "series": "india",
   "sub": "Found India #1",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Bangkok ke airport ka naam Sanskrit mein hai.",
-  "vo": "Suvarnabhumi. Suvarna matlab sona, bhumi matlab zameen: golden land. Aur andar Samudra Manthan ka bada sculpture hai, devas aur asuras amrit ke liye sagar math rahe hain. Thailand utarte hi India mil gaya. (Sculpture wali line sirf tab, agar shot mila.)",
-  "close": "Is series ka naam hai Found India. Thailand mein India kahan kahan hai, chalo dhoondhte hain.",
+  "open": "Bangkok's main airport has a Sanskrit name.",
+  "vo": "Suvarnabhumi. Suvarna means gold, bhumi means land: the golden land. And in the middle of the departure hall, a giant Samudra Manthan sculpture: gods and demons churning the ocean for amrit. Ten minutes into Thailand, and I found India.",
+  "close": "This series is Found India. Let's see where India shows up in Thailand.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -256,6 +261,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Bangkok ke main airport ka naam Sanskrit mein hai.",
+  "vo_hi": "Suvarnabhumi. Suvarna matlab sona, bhumi matlab zameen: golden land. Aur departure hall ke beech mein Samudra Manthan ka bada sculpture: devas aur asuras amrit ke liye sagar math rahe hain. Thailand mein 10 minute, aur India mil gaya.",
+  "close_hi": "Is series ka naam hai Found India. Thailand mein India kahan kahan hai, chalo dhoondhte hain.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -275,13 +288,16 @@ var SHORTS = [
   "sub": "Worth it? #1",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Ye Buddha kitna bada hai, dekho.",
-  "vo": "Wat Paknam, Bangkok ka Thonburi side. Yahan tak ___ se aaye, ___ minute lage. Entry ___.",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "Look how big this Buddha is.",
+  "vo": "Wat Paknam, on Bangkok's Thonburi side. We came from ___, it took ___ minutes. Entry ___.",
+  "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Ye Buddha kitna bada hai, dekho.",
+  "vo_hi": "Wat Paknam, Bangkok ka Thonburi side. Yahan tak ___ se aaye, ___ minute lage. Entry ___.",
+  "close_hi": "Worth it? ___, kyunki ___."
  },
  {
   "id": 3,
@@ -293,22 +309,23 @@ var SHORTS = [
    "River / ferry POV",
    "Spire close-up",
    "Thotsakan (Ravana) guardian statues",
-   "You at the temple"
+   "You at the temple",
+   "Indra on his three-headed elephant, on the tower's second terrace"
   ],
-  "prep": "Verify the Aruna name origin before posting. Shoulders and knees covered.",
+  "prep": "Look for the four statues of Indra on his three-headed elephant on the tower's second terrace. Shoulders and knees covered.",
   "series": "india",
   "sub": "Found India #2",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Is mandir ka naam ek Hindu devta pe hai.",
-  "vo": "Wat Arun, Temple of Dawn. Naam Aruna se aaya maana jaata hai, Surya ke saarthi, subah ke devta (verify). Aur gate pe khade ye guards? Ramayana ke Ravana. Yahan unhe Thotsakan kehte hain.",
-  "close": "Found India number 2. Next: Bangkok ke beech mein Brahma ji.",
+  "open": "This temple is named after a Hindu god.",
+  "vo": "Wat Arun, the Temple of Dawn, named after Aruna, the charioteer of Surya. Look up: on the tower, Indra rides his three-headed elephant. And the giant guards at the gate come from the Ramakien, Thailand's Ramayana. One of them is Thotsakan, their Ravana.",
+  "close": "Found India number 2. Next: Lord Brahma in the middle of Bangkok.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -316,6 +333,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Is mandir ka naam ek Hindu devta pe hai.",
+  "vo_hi": "Wat Arun, Temple of Dawn, naam Aruna pe hai, Surya ke saarthi. Upar dekho: tower pe Indra apne teen sir wale haathi pe. Aur gate ke giant guards Ramakien se hain, Thailand ki Ramayana. Inme se ek Thotsakan hai, yaani Ravana.",
+  "close_hi": "Found India number 2. Next: Bangkok ke beech mein Brahma ji.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -335,15 +360,15 @@ var SHORTS = [
   "sub": "Found India #3",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Bangkok ke sabse busy chauraahe pe log Brahma ji ki pooja karte hain.",
-  "vo": "Ye Erawan Shrine hai. Chaar mukh wale Brahma, Thai mein Phra Phrom. Log phool chadhate hain, aur mannat poori hone pe kuch log yahan dance karwate hain.",
-  "close": "India mein Brahma ji ke mandir gine-chune hain. Yahan roz hazaaron log aate hain.",
+  "open": "At one of Bangkok's busiest intersections, people pray to Lord Brahma.",
+  "vo": "The Erawan Shrine, built in 1956. Four-faced Brahma, called Phra Phrom in Thai. People offer flowers, and when a wish comes true, they pay dancers to perform here as thanks.",
+  "close": "In India, Brahma temples are rare. Pushkar is the famous one. Here, the crowds come every day.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -351,6 +376,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Bangkok ke sabse busy chauraahon mein se ek pe log Brahma ji ki pooja karte hain.",
+  "vo_hi": "Erawan Shrine, 1956 mein bana. Chaar mukh wale Brahma, Thai mein Phra Phrom. Log phool chadhate hain, aur mannat poori hone pe shukriya mein dancers se yahan dance karwate hain.",
+  "close_hi": "India mein Brahma ji ke mandir kam hain. Pushkar sabse famous hai. Yahan roz bheed lagti hai.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -369,13 +402,16 @@ var SHORTS = [
   "sub": "Worth it? #2",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Ek adhoora metro bridge, jo ab park ban gaya.",
-  "vo": "Chao Phraya Sky Park. Kabhi poora na hua skytrain project, ab free park hai, subah 5 se raat 8 tak. Aur sunset pe saamne Wat Arun.",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "An unfinished metro bridge that became a park.",
+  "vo": "Chao Phraya Sky Park. A skytrain project that was never finished, now a free park, open 5am to 8pm. And at sunset, Wat Arun right across the river.",
+  "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Ek adhoora metro bridge, jo ab park ban gaya.",
+  "vo_hi": "Chao Phraya Sky Park. Kabhi poora na hua skytrain project, ab free park hai, subah 5 se raat 8 tak. Aur sunset pe saamne Wat Arun.",
+  "close_hi": "Worth it? ___, kyunki ___."
  },
  {
   "id": 6,
@@ -393,15 +429,15 @@ var SHORTS = [
   "sub": "Real prices #1",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Khao San Road pe ₹___ mein kya milta hai?",
-  "vo": "Bangkok ki backpacker street. Pad thai ₹___, drink ₹___, foot massage ₹___. (Prices screen pe text mein bhi daalna.)",
-  "close": "Aaj raat ka total: ₹___, 4 logon ka.",
+  "open": "What does ₹___ get you on Khao San Road?",
+  "vo": "Bangkok's backpacker street. Pad thai ₹___, a drink ₹___, a foot massage ₹___. (Put the prices on screen as text too.)",
+  "close": "Tonight's total: ₹___ for 4 of us.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -409,6 +445,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Khao San Road pe ₹___ mein kya milta hai?",
+  "vo_hi": "Bangkok ki backpacker street. Pad thai ₹___, drink ₹___, foot massage ₹___. (Prices screen pe text mein bhi daalna.)",
+  "close_hi": "Aaj raat ka total: ₹___, 4 logon ka.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -428,13 +472,16 @@ var SHORTS = [
   "sub": "Real prices #2",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "Thailand ke 7-Eleven ka ye haul, total ₹___.",
-  "vo": "Har item ka price screen pe. Sabse best laga ___, sabse bekaar ___.",
-  "close": "Total ₹___. India se sasta ya mehenga? Comment karo.",
+  "open": "This Thai 7-Eleven haul cost ₹___.",
+  "vo": "Every price is on screen. Best thing: ___. Worst: ___.",
+  "close": "Total ₹___. Cheaper or pricier than India? Tell me in the comments.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Thailand ke 7-Eleven ka ye haul, total ₹___.",
+  "vo_hi": "Har item ka price screen pe. Sabse best laga ___, sabse bekaar ___.",
+  "close_hi": "Total ₹___. India se sasta ya mehenga? Comment karo."
  },
  {
   "id": 8,
@@ -454,15 +501,15 @@ var SHORTS = [
   "sub": "Real prices #3",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "₹2,000 lekar duniya ke sabse bade weekend market mein.",
-  "vo": "Chatuchak, sirf Saturday-Sunday khulta hai. Hazaaron stalls. Ye liya ₹___ mein, ye ₹___ mein. Bargaining tip: ___.",
-  "close": "₹2,000 mein ye sab. Kitna bacha: ₹___.",
+  "open": "₹2,000 at what's often called the world's biggest weekend market.",
+  "vo": "Chatuchak, open only on Saturday and Sunday, with thousands of stalls. This was ₹___, this was ₹___. Bargaining tip: ___.",
+  "close": "All this for ₹2,000. Left over: ₹___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -470,6 +517,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Duniya ka sabse bada weekend market kehlaane wala Chatuchak, aur haath mein ₹2,000.",
+  "vo_hi": "Chatuchak, sirf Saturday-Sunday khulta hai, hazaaron stalls. Ye ₹___ ka, ye ₹___ ka. Bargaining tip: ___.",
+  "close_hi": "₹2,000 mein ye sab. Kitna bacha: ₹___.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -477,27 +532,27 @@ var SHORTS = [
   "d": "2026-12-13",
   "city": "Bangkok",
   "spot": "Wat Pho",
-  "hook": "The Ramayana in 152 marble panels",
+  "hook": "The whole Ramayana, carved in marble",
   "shots": [
    "Wide of the relief wall around the ordination hall",
    "Hanuman / Ravana panel close-ups",
    "You pointing + hook",
    "Reclining Buddha reveal (bonus)"
   ],
-  "prep": "Shoulders and knees covered.",
+  "prep": "Shoulders and knees covered. The relief count varies by source (150–162), so say ‘about 150’.",
   "series": "india",
   "sub": "Found India #4",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Is mandir ki deewar pe poori Ramayana patthar mein khudi hai.",
-  "vo": "Wat Pho ke main hall ke chaaron taraf 152 marble panels. Thai Ramayana, jise Ramakien kehte hain. Ye Hanuman hain, aur ye Thotsakan, yaani Ravana.",
-  "close": "Found India number 4. Kahani wahi, naam alag.",
+  "open": "The whole Ramayana is carved in stone on this temple's walls.",
+  "vo": "Around Wat Pho's main hall: about 150 marble panels of the Ramakien, Thailand's version of the Ramayana. This is Hanuman, and this is Thotsakan, their Ravana.",
+  "close": "Found India number 4. Same story, different names.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -505,6 +560,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Is mandir ki deewar pe poori Ramayana patthar mein khudi hai.",
+  "vo_hi": "Wat Pho ke main hall ke chaaron taraf lagbhag 150 marble panels, Ramakien ke, yaani Thailand ki Ramayana. Ye Hanuman hain, aur ye Thotsakan, yaani Ravana.",
+  "close_hi": "Found India number 4. Kahani wahi, naam alag.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -522,13 +585,16 @@ var SHORTS = [
   "sub": "Real prices #4",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "Wat Pho ki Thai massage, price ₹___.",
-  "vo": "Ek ghante ka ___ baht, yaani ₹___. Experience: ___.",
-  "close": "Itne mein worth it? ___.",
+  "open": "Wat Pho's famous Thai massage. Price: ₹___.",
+  "vo": "Wat Pho is known as the birthplace of traditional Thai massage, which UNESCO listed as cultural heritage in 2019. One hour here is ___ baht, that's ₹___. How it felt: ___.",
+  "close": "Worth it at that price? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Wat Pho ki Thai massage, price ₹___.",
+  "vo_hi": "Wat Pho ko Thai massage ka janmasthan maana jaata hai, aur UNESCO ne 2019 mein ise cultural heritage list mein daala. Ek ghante ka ___ baht, yaani ₹___. Kaisa laga: ___.",
+  "close_hi": "Itne mein worth it? ___."
  },
  {
   "id": 11,
@@ -546,15 +612,15 @@ var SHORTS = [
   "sub": "Found India #5",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Thailand ke royal Brahmin. Unke purvaj Tamil Nadu se aaye the.",
-  "vo": "Ye Giant Swing hai. Kabhi yahan Shiva ke liye Brahmin swing ceremony hoti thi. Saamne Devasathan, Thailand ka official Hindu mandir. Yahan ke court Brahmin Rameswaram ke pujariyon ke vansh se maane jaate hain.",
-  "close": "Bangkok ke beech mein Rameswaram ka connection. Found India number 5.",
+  "open": "Thailand's royal Brahmins. Their ancestors came from Tamil Nadu.",
+  "vo": "This is the Giant Swing. Brahmins once held a swing ceremony here for Lord Shiva. Right beside it is Devasathan, Thailand's official Hindu temple. Its court Brahmins are believed to descend from priests from Rameswaram.",
+  "close": "A Rameswaram connection in the middle of Bangkok. Found India number 5.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -562,6 +628,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Thailand ke royal Brahmin. Unke purvaj Tamil Nadu se aaye the.",
+  "vo_hi": "Ye Giant Swing hai. Kabhi yahan Shiva ke liye Brahmin swing ceremony hoti thi. Bilkul bagal mein Devasathan, Thailand ka official Hindu mandir. Yahan ke court Brahmin Rameswaram ke pujariyon ke vansh se maane jaate hain.",
+  "close_hi": "Bangkok ke beech mein Rameswaram ka connection. Found India number 5.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -580,13 +654,16 @@ var SHORTS = [
   "sub": "Real prices #5",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "Tuk-tuk wale ne ₹___ bola. Grab pe kitna?",
+  "open": "The tuk-tuk driver said ₹___. What's it on Grab?",
   "vo": "Same route. Tuk-tuk: ₹___. Grab: ₹___.",
-  "close": "Difference ₹___. Pehle Grab check karo, phir bargain.",
+  "close": "Difference: ₹___. Check Grab first, then bargain.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Tuk-tuk wale ne ₹___ bola. Grab pe kitna?",
+  "vo_hi": "Same route. Tuk-tuk: ₹___. Grab: ₹___.",
+  "close_hi": "Difference ₹___. Pehle Grab check karo, phir bargain."
  },
  {
   "id": 13,
@@ -604,13 +681,16 @@ var SHORTS = [
   "sub": "Real prices #6",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "ICONSIAM. Andar cheezein kitne ki hain?",
+  "open": "ICONSIAM. What do things cost in here?",
   "vo": "Coffee ₹___, lunch ₹___, ___ ₹___.",
-  "close": "Window shopping free hai. Baaki: ₹___.",
+  "close": "Window shopping is free. The rest: ₹___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "ICONSIAM. Andar cheezein kitne ki hain?",
+  "vo_hi": "Coffee ₹___, lunch ₹___, ___ ₹___.",
+  "close_hi": "Window shopping free hai. Baaki: ₹___."
  },
  {
   "id": 14,
@@ -629,15 +709,15 @@ var SHORTS = [
   "sub": "Worth it? #3",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "₹___ ka dinner cruise. Paisa vasool?",
-  "vo": "___ pier se boarding, buffet, raat ka Bangkok river se. Khaana ___, view ___.",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "A ₹___ dinner cruise. Worth the money?",
+  "vo": "Boarding from ___ pier, a buffet, Bangkok at night from the river. Food: ___. View: ___.",
+  "close": "Worth it? ___, because ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -645,6 +725,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "₹___ ka dinner cruise. Paisa vasool?",
+  "vo_hi": "___ pier se boarding, buffet, raat ka Bangkok river se. Khaana ___, view ___.",
+  "close_hi": "Worth it? ___, kyunki ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -659,20 +747,20 @@ var SHORTS = [
    "Interior",
    "You explaining Airavata"
   ],
-  "prep": "Go here first; with the Ancient City it's a 9am–7pm day.",
+  "prep": "Go here first; with the Ancient City it's a 9am–7pm day. Check the last ticket time on the day.",
   "series": "india",
   "sub": "Found India #6",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Teen sir wala haathi. Ye Indra ka Airavata hai.",
-  "vo": "Erawan Museum, Bangkok ke bahar Samut Prakan mein. Upar teen sir wala haathi, Airavata, Indra ka vaahan, jise Thai log Erawan kehte hain. Iske neeche aur andar ek poora museum hai.",
-  "close": "Found India number 6. Indra ka haathi, Thailand mein.",
+  "open": "A three-headed elephant. This is Indra's Airavata.",
+  "vo": "The Erawan Museum, just outside Bangkok. The three-headed elephant is Airavata, Indra's mount, called Erawan in Thai. Inside are three floors: the underworld and the earth in the base, and heaven inside the elephant's belly. Built by the same man who created the Ancient City.",
+  "close": "Found India number 6. Indra's elephant, in Thailand.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -680,6 +768,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Teen sir wala haathi. Ye Indra ka Airavata hai.",
+  "vo_hi": "Erawan Museum, Bangkok ke thoda bahar. Ye teen sir wala haathi Airavata hai, Indra ka vaahan, Thai mein Erawan. Andar teen floor: neeche paataal aur dharti, aur swarg haathi ke pet ke andar. Ise usi insaan ne banaya jisne Ancient City banayi.",
+  "close_hi": "Found India number 6. Indra ka haathi, Thailand mein.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -693,20 +789,20 @@ var SHORTS = [
    "3–4 replica landmarks",
    "Wide establishing shots"
   ],
-  "prep": "Rent a bike or cart: it's huge. Little shade: hat + water.",
+  "prep": "The park is shaped like a map of Thailand. Rent a bike or cart: it's huge. Little shade: hat + water.",
   "series": "worth",
   "sub": "Worth it? #4",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Poora Thailand ek park mein. Ek din mein ho jaayega?",
-  "vo": "Muang Boran, Ancient City. Thailand ke famous mandiron aur mahalon ke replicas, ek bahut bade open-air park mein. Bike ya cart lena padega.",
-  "close": "Worth a whole day? ___, kyunki ___.",
+  "open": "All of Thailand in one park. Can you do it in a day?",
+  "vo": "Muang Boran, the Ancient City. The whole park is shaped like a map of Thailand, with replicas of its famous temples and palaces, each placed where the real one stands. You'll need a bike or a cart.",
+  "close": "Worth a whole day? ___, because ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -714,6 +810,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Poora Thailand ek park mein. Ek din mein ho jaayega?",
+  "vo_hi": "Muang Boran, Ancient City. Poora park Thailand ke map ke shape mein hai, aur famous mandiron aur mahalon ke replicas wahin rakhe hain jahan asli wale hain. Bike ya cart lena padega.",
+  "close_hi": "Worth a whole day? ___, kyunki ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -732,13 +836,16 @@ var SHORTS = [
   "sub": "Real prices #7",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "Bangkok ki ek raat ka kharcha.",
+  "open": "What one night in Bangkok costs.",
   "vo": "Entry ₹___, drinks ₹___, cab ₹___.",
-  "close": "Ek raat: ₹___ per person.",
+  "close": "One night: ₹___ per person.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Bangkok ki ek raat ka kharcha.",
+  "vo_hi": "Entry ₹___, drinks ₹___, cab ₹___.",
+  "close_hi": "Ek raat: ₹___ per person."
  },
  {
   "id": 18,
@@ -751,18 +858,21 @@ var SHORTS = [
    "Joggers",
    "Skyline over the lake"
   ],
-  "prep": "Verify the lizards are still there. Don't approach them.",
+  "prep": "About 400 water monitors live here; early morning is best. Keep your distance and never feed them.",
   "series": "worth",
   "sub": "Worth it? #5",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Bangkok ke beech ek park, aur isme bade bade lizards ghoomte hain.",
-  "vo": "Lumphini Park. Subah joggers, aur paani ke paas monitor lizards (verify ki dikhe).",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "A park in the middle of Bangkok, with giant lizards walking around.",
+  "vo": "Lumphini Park. Joggers in the morning, and about 400 water monitor lizards living around the lakes.",
+  "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Bangkok ke beech ek park, aur isme bade bade lizards ghoomte hain.",
+  "vo_hi": "Lumphini Park. Subah joggers, aur jheelon ke aas-paas lagbhag 400 water monitor lizards.",
+  "close_hi": "Worth it? ___, kyunki ___."
  },
  {
   "id": 19,
@@ -780,17 +890,25 @@ var SHORTS = [
   "sub": "Real prices #8",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Bangkok mein 3 din, 4 log. Total kharcha?",
-  "vo": "Hotel ₹___, khaana ₹___, ghoomna ₹___, shopping ₹___.",
-  "close": "Per person: ₹___. Poora breakdown long video mein.",
+  "open": "3 days in Bangkok, 4 people. Total cost?",
+  "vo": "Hotel ₹___, food ₹___, getting around ₹___, shopping ₹___.",
+  "close": "Per person: ₹___. Full breakdown in the long video.",
   "long": true,
   "sitdown": true,
   "walk": [
+   "Bangkok's 3 days in one line",
+   "The most expensive thing, the cheapest thing",
+   "What you'd do differently next time"
+  ],
+  "hb": null,
+  "open_hi": "Bangkok mein 3 din, 4 log. Total kharcha?",
+  "vo_hi": "Hotel ₹___, khaana ₹___, ghoomna ₹___, shopping ₹___.",
+  "close_hi": "Per person: ₹___. Poora breakdown long video mein.",
+  "walk_hi": [
    "Bangkok ke 3 din ek line mein",
    "Sabse mehenga kya pada, sabse sasta kya",
    "Agli baar kya alag karoge"
-  ],
-  "hb": null
+  ]
  },
  {
   "id": 20,
@@ -808,15 +926,15 @@ var SHORTS = [
   "sub": "Worth it? #6",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Phuket ka ye hissa beach nahi, colour hai.",
-  "vo": "(Music only. Text: Phuket Old Town, golden hour.)",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "This side of Phuket isn't beaches. It's colour.",
+  "vo": "(Music only. On-screen text: Phuket Old Town, golden hour.)",
+  "close": "Worth it? ___, because ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -824,6 +942,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Phuket ka ye hissa beach nahi, colour hai.",
+  "vo_hi": "(Music only. Text: Phuket Old Town, golden hour.)",
+  "close_hi": "Worth it? ___, kyunki ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -838,20 +964,20 @@ var SHORTS = [
    "Underwater clip",
    "Beach wide"
   ],
-  "prep": "Waterproof phone pouch. Check the park fee is in the tour price.",
+  "prep": "Tours leave from Thap Lamu pier in Khao Lak (about 1.5 h by speedboat), so from Phuket expect a very early pickup. The park fee is ฿500 per adult: check it's in your tour price. Waterproof phone pouch.",
   "series": "worth",
   "sub": "Worth it? #7",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Subah ___ baje uthe. Sirf is paani ke liye.",
-  "vo": "Similan Islands. Phuket se speedboat, ___ ghante. Paani itna saaf ki ___.",
+  "open": "We got up at ___ am. Just for this water.",
+  "vo": "The Similan Islands, about 1.5 hours by speedboat from Khao Lak. The water is so clear that ___.",
   "close": "Worth the early start? ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -859,6 +985,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Subah ___ baje uthe. Sirf is paani ke liye.",
+  "vo_hi": "Similan Islands, Khao Lak se speedboat se lagbhag dedh ghanta. Paani itna saaf ki ___.",
+  "close_hi": "Worth the early start? ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -877,15 +1011,15 @@ var SHORTS = [
   "sub": "Real prices #9",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Similan day trip ka asli kharcha.",
+  "open": "What a Similan day trip really costs.",
   "vo": "Tour ₹___ per person. Included: ___. Extra: ___.",
-  "close": "Per person total ₹___.",
+  "close": "Total per person: ₹___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -893,6 +1027,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Similan day trip ka asli kharcha.",
+  "vo_hi": "Tour ₹___ per person. Included: ___. Extra: ___.",
+  "close_hi": "Per person total ₹___.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -911,13 +1053,16 @@ var SHORTS = [
   "sub": "Worth it? #8",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Pehli baar snorkelling. Bina edit ke.",
-  "vo": "(Raw reaction. Minimal voice-over.)",
+  "open": "First time snorkelling. No edits.",
+  "vo": "(Raw reaction. Keep the voice-over minimal.)",
   "close": "Worth it for a first-timer? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Pehli baar snorkelling. Bina edit ke.",
+  "vo_hi": "(Raw reaction. Minimal voice-over.)",
+  "close_hi": "Worth it for a first-timer? ___."
  },
  {
   "id": 24,
@@ -930,18 +1075,21 @@ var SHORTS = [
    "Reveal at the top",
    "360 pan"
   ],
-  "prep": "Depends on the tour stopping there.",
+  "prep": "Sail Rock is on Island 8 (Koh Similan): a short, steep climb above Donald Duck Bay. Wear grippy sandals.",
   "series": "worth",
   "sub": "Worth it? #9",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Ye wo view hai jiske liye sab chadhte hain.",
-  "vo": "Chadhai ___ minute. Upar se ___.",
+  "open": "This is the view everyone climbs for.",
+  "vo": "Sail Rock, on Island 8. A short, steep climb, and below you: Donald Duck Bay.",
   "close": "Worth the climb? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Ye wo view hai jiske liye sab chadhte hain.",
+  "vo_hi": "Island 8 pe Sail Rock. Chhoti si khadi chadhai, aur neeche Donald Duck Bay.",
+  "close_hi": "Worth the climb? ___."
  },
  {
   "id": 25,
@@ -956,20 +1104,20 @@ var SHORTS = [
    "Price",
    "First ride"
   ],
-  "prep": "Verify licence/IDP and insurance rules before going.",
+  "prep": "Legal only with an Indian licence covering two-wheelers PLUS an IDP showing the motorcycle category, and a helmet. Without the IDP, film the rental-desk conversation but don't ride.",
   "series": "prices",
   "sub": "Real prices #10",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Phuket mein Indian licence se scooter milta hai kya?",
-  "vo": "Shop ne maanga: ___. Rent ₹___ per day, deposit ___, helmet ___.",
-  "close": "Tip: ___. (Licence/IDP rules verify karke hi bolna.)",
+  "open": "Can you rent a scooter in Phuket with an Indian licence?",
+  "vo": "The shop asked for: ___. Rent ₹___ a day, deposit ___, helmet ___.",
+  "close": "Tip: get an International Driving Permit with the two-wheeler category before you fly. Without it, you're riding unlicensed and uninsured.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -977,6 +1125,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Phuket mein Indian licence se scooter milta hai kya?",
+  "vo_hi": "Shop ne maanga: ___. Rent ₹___ per day, deposit ___, helmet ___.",
+  "close_hi": "Tip: udne se pehle two-wheeler category wala International Driving Permit bana lo. Uske bina aap bina licence aur bina insurance chala rahe ho.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -995,13 +1151,16 @@ var SHORTS = [
   "sub": "Worth it? #10",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Phuket ke upar baithe Buddha.",
-  "vo": "Big Buddha. Upar tak ___ se aaye. View: ___.",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "The Buddha sitting above Phuket.",
+  "vo": "Big Buddha. We got up here by ___. The view: ___.",
+  "close": "Worth it? ___, because ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Phuket ke upar baithe Buddha.",
+  "vo_hi": "Big Buddha. Upar tak ___ se aaye. View: ___.",
+  "close_hi": "Worth it? ___, kyunki ___."
  },
  {
   "id": 27,
@@ -1019,13 +1178,16 @@ var SHORTS = [
   "sub": "Worth it? #11",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Phuket ka Wat Chalong, 30 second mein.",
-  "vo": "(Music only. Text: Wat Chalong, Phuket.)",
+  "open": "Phuket's Wat Chalong in 30 seconds.",
+  "vo": "(Music only. On-screen text: Wat Chalong, Phuket.)",
   "close": "Worth it? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Phuket ka Wat Chalong, 30 second mein.",
+  "vo_hi": "(Music only. Text: Wat Chalong, Phuket.)",
+  "close_hi": "Worth it? ___."
  },
  {
   "id": 28,
@@ -1038,18 +1200,21 @@ var SHORTS = [
    "Crowd wide",
    "₹ overlay (add in edit)"
   ],
-  "prep": "Arrive early for a spot. Confirm sunset time that day.",
+  "prep": "Phuket's southernmost point and its most popular sunset spot, free entry. Very crowded at sunset: arrive 45 min early.",
   "series": "prices",
   "sub": "Real prices #11",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "Phuket ka sunset point, aur aaj ka total kharcha.",
-  "vo": "Promthep Cape. Aaj: ___ ₹___, ___ ₹___.",
-  "close": "Aaj ka total: ₹___.",
+  "open": "Phuket's sunset point, and today's total spend.",
+  "vo": "Promthep Cape, the southern tip of Phuket. Today: ___ ₹___, ___ ₹___.",
+  "close": "Today's total: ₹___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Phuket ka sunset point, aur aaj ka total kharcha.",
+  "vo_hi": "Promthep Cape, Phuket ka sabse southern point. Aaj: ___ ₹___, ___ ₹___.",
+  "close_hi": "Aaj ka total: ₹___."
  },
  {
   "id": 29,
@@ -1067,15 +1232,15 @@ var SHORTS = [
   "sub": "Found India #7",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": true,
-  "open": "Patong mein Indian restaurant. Owner se pucha: Thailand kyun?",
-  "vo": "(Owner ka jawab, subtitles ke saath.) Ye yahan ___ saal se hain.",
-  "close": "Found India number 7. India sirf mandiron mein nahi, logon mein bhi hai.",
+  "open": "An Indian restaurant in Patong. I asked the owner: why Thailand?",
+  "vo": "(The owner's answer, with subtitles.) They've been here ___ years.",
+  "close": "Found India number 7. India isn't only in the temples. It's in the people too.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Ye jagah kya hai: ek line",
-   "India connection: kahani sunao (30–40 sec)",
-   "Mujhe dekh ke kya laga: personal reaction"
+   "What this place is: one line",
+   "The India connection: tell the story (30–40 sec)",
+   "How it felt to see it: your personal reaction"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1083,6 +1248,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Patong mein Indian restaurant. Owner se pucha: Thailand kyun?",
+  "vo_hi": "(Owner ka jawab, subtitles ke saath.) Ye yahan ___ saal se hain.",
+  "close_hi": "Found India number 7. India sirf mandiron mein nahi, logon mein bhi hai.",
+  "walk_hi": [
+   "Ye jagah kya hai: ek line",
+   "India connection: kahani sunao (30–40 sec)",
+   "Mujhe dekh ke kya laga: personal reaction"
   ]
  },
  {
@@ -1102,15 +1275,15 @@ var SHORTS = [
   "sub": "Real prices #12",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Phuket se Krabi. Kaise gaye, kitna laga?",
-  "vo": "___ se gaye. ₹___ per person, ___ ghante.",
-  "close": "Mera suggestion: ___.",
+  "open": "Phuket to Krabi. How did we get there, and what did it cost?",
+  "vo": "We went by ___. ₹___ per person, ___ hours.",
+  "close": "My suggestion: ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1118,6 +1291,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Phuket se Krabi. Kaise gaye, kitna laga?",
+  "vo_hi": "___ se gaye. ₹___ per person, ___ ghante.",
+  "close_hi": "Mera suggestion: ___.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -1137,15 +1318,15 @@ var SHORTS = [
   "sub": "Real prices #13",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Krabi ka weekend night market. ₹___ mein kya kya khaya.",
-  "vo": "Sirf Friday se Sunday. ___ ₹___, ___ ₹___. Veg mein ___ mila.",
-  "close": "Total ₹___, 4 logon ka.",
+  "open": "Krabi's weekend night market. Everything we ate for ₹___.",
+  "vo": "Friday to Sunday only. ___ ₹___, ___ ₹___. Vegetarian: we found ___.",
+  "close": "Total ₹___ for 4 of us.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1153,6 +1334,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Krabi ka weekend night market. ₹___ mein kya kya khaya.",
+  "vo_hi": "Sirf Friday se Sunday. ___ ₹___, ___ ₹___. Veg mein ___ mila.",
+  "close_hi": "Total ₹___, 4 logon ka.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -1166,20 +1355,20 @@ var SHORTS = [
    "Cliffs reveal",
    "Landing"
   ],
-  "prep": "Phone strap.",
+  "prep": "Longtail from Ao Nang is about 10–15 min; boats leave when full (about 8 people). Check return times.",
   "series": "worth",
   "sub": "Worth it? #12",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Railay tak sirf boat se. Road hai hi nahi.",
-  "vo": "Longtail boat, ₹___ per person, ___ minute.",
+  "open": "You can only reach Railay by boat. There's no road.",
+  "vo": "Railay is on the mainland, but cliffs cut it off, so boats are the only way in. Longtail from Ao Nang: ₹___, ___ minutes.",
   "close": "Worth it? ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1187,6 +1376,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Railay tak sirf boat se. Road hai hi nahi.",
+  "vo_hi": "Railay mainland pe hai, par cliffs ne raasta band kar rakha hai, isliye sirf boat se pahunch sakte ho. Ao Nang se longtail: ₹___, ___ minute.",
+  "close_hi": "Worth it? ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -1205,13 +1402,16 @@ var SHORTS = [
   "sub": "Worth it? #13",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Ek beach jahan koi road nahi pahunchti.",
+  "open": "A beach no road can reach.",
   "vo": "Railay. Cliffs, ___, ___.",
   "close": "Worth a full day? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Ek beach jahan koi road nahi pahunchti.",
+  "vo_hi": "Railay. Cliffs, ___, ___.",
+  "close_hi": "Worth a full day? ___."
  },
  {
   "id": 34,
@@ -1224,18 +1424,21 @@ var SHORTS = [
    "Rope section (only if safe)",
    "Lagoon reveal"
   ],
-  "prep": "Likely steep rope sections on muddy rock. Decide on the spot; camera in your bag or on a chest strap.",
+  "prep": "Ropes on steep, muddy rock. Going down to the lagoon is the hard part: only in dry weather. The viewpoint (left at the fork) is the easier option. Trainers, not flip-flops; phone in a bag or chest strap.",
   "series": "worth",
   "sub": "Worth it? #14",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Railay lagoon. Rassi pakad ke chadhna padta hai.",
-  "vo": "(Raw. Agar nahi chadhe toh bolo kyun.)",
+  "open": "Railay lagoon. You climb holding a rope.",
+  "vo": "(Raw. If you didn't climb, say why.)",
   "close": "Worth the risk? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Railay lagoon. Rassi pakad ke chadhna padta hai.",
+  "vo_hi": "(Raw. Agar nahi chadhe toh bolo kyun.)",
+  "close_hi": "Worth the risk? ___."
  },
  {
   "id": 35,
@@ -1253,15 +1456,15 @@ var SHORTS = [
   "sub": "Worth it? #15",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "1,260 seedhiyan. Sunrise se pehle.",
-  "vo": "Tiger Cave Temple, Krabi Town se lagbhag 8 km. Chadhai ___ minute, aur bandar khaana chheen lete hain.",
+  "open": "1,260 steps. Before sunrise.",
+  "vo": "Tiger Cave Temple, about 8 km from Krabi Town. 1,260 steps, some of them knee-high. It took us ___ minutes, and watch out: the monkeys steal food.",
   "close": "Worth it for this view? ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1269,6 +1472,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "1,260 seedhiyan. Sunrise se pehle.",
+  "vo_hi": "Tiger Cave Temple, Krabi Town se lagbhag 8 km. 1,260 seedhiyan, kuch toh ghutne jitni oonchi. Humein ___ minute lage, aur dhyan rakhna: bandar khaana chheen lete hain.",
+  "close_hi": "Worth it for this view? ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -1282,20 +1493,20 @@ var SHORTS = [
    "Price",
    "Time on screen"
   ],
-  "prep": "Note cost and travel time.",
+  "prep": "Shared minivan is usually 2–3 h including the car ferry from Ban Hua Hin pier; you stay in the van. Note the cost and time.",
   "series": "prices",
   "sub": "Real prices #14",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "Koh Lanta tak van se. Aur van ferry pe chadh jaati hai.",
-  "vo": "₹___ per person, ___ ghante.",
-  "close": "Easy ya headache? ___.",
+  "open": "To Koh Lanta by van. And the van drives onto a ferry.",
+  "vo": "Minivan from Krabi. At Hua Hin pier, the van drives straight onto the ferry and you stay inside. ₹___ per person, ___ hours.",
+  "close": "Easy or a headache? ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kya liya, kitne ka (screen pe bhi likhna)",
-   "India mein yahi cheez kitne ki hoti",
-   "Paisa bachane ka ek tip"
+   "What you bought and what it cost (put it on screen too)",
+   "What the same thing costs in India",
+   "One tip to save money"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1303,6 +1514,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Koh Lanta tak van se. Aur van ferry pe chadh jaati hai.",
+  "vo_hi": "Krabi se minivan. Hua Hin pier pe van seedhe ferry pe chadh jaati hai, aap andar hi baithe rehte ho. ₹___ per person, ___ ghante.",
+  "close_hi": "Easy ya headache? ___.",
+  "walk_hi": [
+   "Kya liya, kitne ka (screen pe bhi likhna)",
+   "India mein yahi cheez kitne ki hoti",
+   "Paisa bachane ka ek tip"
   ]
  },
  {
@@ -1321,15 +1540,15 @@ var SHORTS = [
   "sub": "Worth it? #16",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Mujhe lagta hai ye island bahut Indians skip karte hain.",
-  "vo": "Koh Lanta. Khaali beaches, scooter pe coast road, ___.",
-  "close": "Worth it? ___, kyunki ___.",
+  "open": "I think a lot of Indians skip this island.",
+  "vo": "Koh Lanta. Empty beaches, the coast road by scooter, ___.",
+  "close": "Worth it? ___, because ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1337,6 +1556,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Mujhe lagta hai ye island bahut Indians skip karte hain.",
+  "vo_hi": "Koh Lanta. Khaali beaches, scooter pe coast road, ___.",
+  "close_hi": "Worth it? ___, kyunki ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -1355,13 +1582,16 @@ var SHORTS = [
   "sub": "Worth it? #17",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": false,
-  "open": "Ek town jo paani pe khada hai.",
-  "vo": "Lanta Old Town. Stilts pe ghar, ___.",
+  "open": "A town standing on water.",
+  "vo": "Lanta Old Town. Houses on stilts, ___.",
   "close": "Worth it? ___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Ek town jo paani pe khada hai.",
+  "vo_hi": "Lanta Old Town. Stilts pe ghar, ___.",
+  "close_hi": "Worth it? ___."
  },
  {
   "id": 39,
@@ -1378,13 +1608,16 @@ var SHORTS = [
   "sub": "Real prices #15",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": false,
-  "open": "Koh Lanta ka sunset, aur aaj ka kharcha.",
-  "vo": "Aaj: ___ ₹___, ___ ₹___.",
-  "close": "Aaj ka total: ₹___.",
+  "open": "Koh Lanta's sunset, and today's spend.",
+  "vo": "Today: ___ ₹___, ___ ₹___.",
+  "close": "Today's total: ₹___.",
   "long": false,
   "sitdown": false,
   "walk": null,
-  "hb": null
+  "hb": null,
+  "open_hi": "Koh Lanta ka sunset, aur aaj ka kharcha.",
+  "vo_hi": "Aaj: ___ ₹___, ___ ₹___.",
+  "close_hi": "Aaj ka total: ₹___."
  },
  {
   "id": 40,
@@ -1403,17 +1636,25 @@ var SHORTS = [
   "sub": "Worth it? #18",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Phuket, Krabi ya Lanta. Sirf ek chuno toh?",
+  "open": "Phuket, Krabi or Lanta. If you could pick only one?",
   "vo": "Phuket: ___. Krabi: ___. Lanta: ___.",
-  "close": "Mera answer: ___.",
+  "close": "My answer: ___.",
   "long": true,
   "sitdown": true,
   "walk": [
+   "A one-line verdict for each place",
+   "Who should stay where: couples / family / budget",
+   "Your final pick and why"
+  ],
+  "hb": null,
+  "open_hi": "Phuket, Krabi ya Lanta. Sirf ek chuno toh?",
+  "vo_hi": "Phuket: ___. Krabi: ___. Lanta: ___.",
+  "close_hi": "Mera answer: ___.",
+  "walk_hi": [
    "Har jagah ka ek-line verdict",
    "Kisko kahan rukna chahiye: couples / family / budget",
    "Mera final pick aur kyun"
-  ],
-  "hb": null
+  ]
  },
  {
   "id": 41,
@@ -1432,15 +1673,15 @@ var SHORTS = [
   "sub": "Worth it? #19",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Ye plane mere sar ke upar se land kar raha hai.",
-  "vo": "Mai Khao beach, Phuket airport ke runway ke paas. December mein planes beach ke upar se land karte hain.",
+  "open": "This plane is landing right over my head.",
+  "vo": "Mai Khao beach, next to Phuket airport's runway. In December, planes land over the beach.",
   "close": "Worth the trip north? ___.",
   "long": true,
   "sitdown": false,
   "walk": [
-   "Kahan hoon, yahan tak kaise aaye, kitna laga",
-   "Kya accha laga, kya nahi",
-   "Kisko jaana chahiye, kisko skip karna chahiye"
+   "Where you are, how you got here, what it cost",
+   "What you liked, what you didn't",
+   "Who should go, who should skip it"
   ],
   "hb": [
    "Wide establishing shot, tripod, 10 sec",
@@ -1448,6 +1689,14 @@ var SHORTS = [
    "Close-up: texture or detail",
    "You walking into frame",
    "Slow pan, left to right"
+  ],
+  "open_hi": "Ye plane mere sar ke upar se land kar raha hai.",
+  "vo_hi": "Mai Khao beach, Phuket airport ke runway ke paas. December mein planes beach ke upar se land karte hain.",
+  "close_hi": "Worth the trip north? ___.",
+  "walk_hi": [
+   "Kahan hoon, yahan tak kaise aaye, kitna laga",
+   "Kya accha laga, kya nahi",
+   "Kisko jaana chahiye, kisko skip karna chahiye"
   ]
  },
  {
@@ -1466,17 +1715,25 @@ var SHORTS = [
   "sub": "Real prices · finale",
   "feeds": "L3 · 12 days: what 4 Indians spent",
   "star": true,
-  "open": "12 din Thailand, 4 log. Total kharcha kitna?",
-  "vo": "Flights ₹___, hotels ₹___, khaana ₹___, tours ₹___, transport ₹___.",
-  "close": "Per person ₹___. Full breakdown long video mein.",
+  "open": "12 days in Thailand, 4 people. What did it all cost?",
+  "vo": "Flights ₹___, hotels ₹___, food ₹___, tours ₹___, transport ₹___.",
+  "close": "₹___ per person. Full breakdown in the long video.",
   "long": true,
   "sitdown": true,
   "walk": [
+   "Say the total first",
+   "Breakdown by category (show the receipts)",
+   "Where you could have saved"
+  ],
+  "hb": null,
+  "open_hi": "12 din Thailand, 4 log. Total kharcha kitna?",
+  "vo_hi": "Flights ₹___, hotels ₹___, khaana ₹___, tours ₹___, transport ₹___.",
+  "close_hi": "Per person ₹___. Full breakdown long video mein.",
+  "walk_hi": [
    "Total number pehle bolo",
    "Category-wise breakdown (receipts dikhao)",
    "Kahan paisa bacha sakte the"
-  ],
-  "hb": null
+  ]
  },
  {
   "id": 43,
@@ -1493,17 +1750,25 @@ var SHORTS = [
   "sub": "Worth it? · finale",
   "feeds": "L2 · What was worth it (Phuket vs Krabi vs Lanta)",
   "star": true,
-  "open": "Thailand mein ye 5 cheezein paisa vasool nahi thi.",
+  "open": "5 things in Thailand that weren't worth the money.",
   "vo": "1 ___, 2 ___, 3 ___, 4 ___, 5 ___.",
-  "close": "Poori list aur galtiyan long video mein.",
+  "close": "The full list, and our mistakes, in the long video.",
   "long": true,
   "sitdown": true,
   "walk": [
+   "5 things that weren't worth it",
+   "Our 3 mistakes",
+   "What we'd do next time"
+  ],
+  "hb": null,
+  "open_hi": "Thailand mein ye 5 cheezein paisa vasool nahi thi.",
+  "vo_hi": "1 ___, 2 ___, 3 ___, 4 ___, 5 ___.",
+  "close_hi": "Poori list aur galtiyan long video mein.",
+  "walk_hi": [
    "5 cheezein jo worth nahi thi",
    "Humari 3 galtiyan",
    "Agli baar kya karte"
-  ],
-  "hb": null
+  ]
  },
  {
   "id": 44,
@@ -1519,17 +1784,25 @@ var SHORTS = [
   "sub": "Found India · finale",
   "feeds": "L1 · I went looking for India in Thailand",
   "star": false,
-  "open": "Thailand mein India har jagah mila.",
-  "vo": "Montage: airport, Wat Arun, Brahma, Ramayana, Brahmins, Airavata, Patong.",
-  "close": "Poori kahani long video mein. Link pinned hai.",
+  "open": "I found India everywhere in Thailand.",
+  "vo": "Montage: airport, Wat Arun, Brahma, Ramayana, the Brahmins, Airavata, Patong.",
+  "close": "I didn't expect a Buddhist country to keep our stories this alive: in its temples, its streets, even its royal ceremonies.",
   "long": true,
   "sitdown": true,
   "walk": [
+   "Why this trip: India, abroad",
+   "The most surprising connection",
+   "A Buddhist country keeping Hindu stories alive: what that felt like (stay respectful, no India-vs-Thailand ranking)"
+  ],
+  "hb": null,
+  "open_hi": "Thailand mein India har jagah mila.",
+  "vo_hi": "Montage: airport, Wat Arun, Brahma, Ramayana, Brahmins, Airavata, Patong.",
+  "close_hi": "Socha nahi tha ki ek Buddhist desh humari kahaniyan itni zinda rakhega: mandiron mein, galiyon mein, royal ceremonies tak mein.",
+  "walk_hi": [
    "Ye safar kyun kiya: India, abroad",
    "Sabse surprising connection kaunsa tha",
-   "Next country: kya dhoondhoge"
-  ],
-  "hb": null
+   "Ek Buddhist desh ne Hindu kahaniyan zinda rakhi hain: kaisa laga (respectful rehna, India vs Thailand ranking nahi)"
+  ]
  }
 ];
 
@@ -1644,7 +1917,6 @@ function renderShoot(){
       rest.forEach(function(s){ h += rowHTML(s); });
     }
   }
-  h += '<button class="glink" data-guide="1">How to shoot: the full guide ›</button>';
   h += '<div class="legend"><span><span class="st"></span>To film</span><span><span class="st s1"></span>Filmed</span><span><span class="st s2"></span>Posted</span><span><span class="star">★</span>Must-film</span></div>';
   document.getElementById("shoot").innerHTML = h;
   var sel = document.querySelector(".day.sel");
@@ -1661,11 +1933,23 @@ function rowHTML(s){
 
 /* ---------- render: detail ---------- */
 var openSteps = {};
+var trOpen = {};
+function sayBox(s,k){
+  var key=s.id+"_"+k, on=!!trOpen[key], en=s[k], hi=s[k+"_hi"];
+  var q = k==="vo" ? esc(en) : '\u201c'+esc(en)+'\u201d';
+  return '<button class="say'+(k==="vo"?' vo':'')+'" data-tr="'+key+'">'+q+'<span class="trh">'+(on?'Hide Hinglish \u25B4':'Tap for Hinglish \u25BE')+'</span></button>'+
+         (on&&hi?'<div class="tr">'+esc(hi)+'</div>':'');
+}
+function walkBox(s){
+  var key=s.id+"_walk", on=!!trOpen[key];
+  return '<button class="saylist" data-tr="'+key+'"><ol class="pts">'+s.walk.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><span class="trh">'+(on?'Hide Hinglish \u25B4':'Tap for Hinglish \u25BE')+'</span></button>'+
+         (on&&s.walk_hi?'<div class="tr"><ol class="pts">'+s.walk_hi.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol></div>':'');
+}
 function stepsFor(s){
   var out=[], ser=s.series;
   if(s.prep) out.push({k:"prep",t:"Before you go",bd:[["blt","Read first"]],body:'<div class="para">'+esc(s.prep)+'</div>'});
   out.push({k:"open",t:"Say the hook to camera",speak:true,bd:[["bsp","Speak"],["bv","Vertical"],["blt","S25"]],
-    body:'<p class="tip">2 takes. Phone upright at eye level, look into the lens, pause 2 sec before and after.</p><div class="say">“'+esc(s.open)+'”</div><p class="tip">Say it in your own words if this feels stiff. Keep it under 5 sec.</p>'});
+    body:'<p class="tip">2 takes. Phone upright at eye level, look into the lens, pause 2 sec before and after.</p>'+sayBox(s,"open")+'<p class="tip">Say it in your own words if this feels stiff. Keep it under 5 sec.</p>'});
   if(s.shots && s.shots.length){
     if(s.hb) out.push({k:"vb",t:"B-roll in 4K (one shoot for both videos)",bd:[["bh","Horizontal"],["blt","S25 · 4K"],["blt","No talking"]],list:"shots",items:s.shots.concat(["Wide establishing shot, 10 sec, very still","You walking into frame","Slow pan, left to right"]),
       tip:"Shoot horizontal in 4K with the subject in the centre third. You’ll crop it to vertical for the Short and use it full-width in the long video. 3–5 sec per clip, 10 sec for wides."});
@@ -1675,17 +1959,17 @@ function stepsFor(s){
   var ct = ser==="worth"?"Say your verdict":ser==="prices"?"Say the real number":"Say the closing line";
   var ctip = ser==="worth"?"Decide yes or no on the spot, give one reason. 5 sec.":ser==="prices"?"Use the actual amount you paid. 5 sec.":"One breath, looking into the lens.";
   out.push({k:"close",t:ct+" to camera",speak:true,bd:[["bsp","Speak"],["bv","Vertical"],["blt","S25"]],
-    body:'<p class="tip">'+ctip+'</p><div class="say">“'+esc(s.close)+'”</div>'});
+    body:'<p class="tip">'+ctip+'</p>'+sayBox(s,"close")+''});
   if(s.walk){
     if(s.sitdown) out.push({k:"walk",t:"Sit-down take for the long video",speak:true,bd:[["bsp","Speak"],["bh","Horizontal"],["blt","S25 on tripod"]],
-      body:'<p class="tip">Sit, phone sideways on the tripod at eye level. 2–4 min. Don’t read: cover these points in order.</p><ol class="pts">'+s.walk.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol>'});
+      body:'<p class="tip">Sit, phone sideways on the tripod at eye level. 2–4 min. Don’t read: cover these points in order.</p>'+walkBox(s)+''});
     else out.push({k:"walk",t:"Walk-and-talk for the long video",speak:true,bd:[["bsp","Speak"],["bh","Horizontal"],["blt","Friend: iPhone 17"]],
-      body:'<p class="tip">Best: your friend films you on the iPhone 17, held sideways, walking a step ahead of you. Without them: S25 sideways at arm’s length. 60–90 sec, walking slowly with the place behind you. Don’t read: hit these 3 points in order.</p><ol class="pts">'+s.walk.map(function(x){return '<li>'+esc(x)+'</li>';}).join("")+'</ol><p class="tip" style="margin-top:8px">Goes into '+esc(s.feeds)+'.</p>'});
+      body:'<p class="tip">Best: your friend films you on the iPhone 17, held sideways, walking a step ahead of you. Without them: S25 sideways at arm’s length. 60–90 sec, walking slowly with the place behind you. Don’t read: hit these 3 points in order.</p>'+walkBox(s)+'<p class="tip" style="margin-top:8px">Goes into '+esc(s.feeds)+'.</p>'});
   }
   if(!s.sitdown) out.push({k:"amb",t:"10 sec of natural sound",bd:[["bv","Vertical"],["blt","S25"],["blt","Silence"]],
     body:'<p class="tip">Hold the phone still for 10 sec while nobody talks. It goes under your voice-over.</p>'});
   out.push({k:"vo",t:"Tonight: record the voice-over",speak:true,bd:[["bsp","Voice-over"],["blt","Hotel room"],["blt","S25 recorder"]],
-    body:'<p class="tip">Quiet room, phone 15 cm from your mouth. Fill in every ___ first.</p><div class="say vo">'+esc(s.vo)+'</div>'+
+    body:'<p class="tip">Quiet room, phone 15 cm from your mouth. Fill in every ___ first.</p>'+sayBox(s,"vo")+''+
       '<p class="tip" style="margin-top:10px"><b>Edit:</b> 0–3 sec hook clip → voice-over over the B-roll → last 3–5 sec your closing line. Add the key words as on-screen text.</p>'});
   return out;
 }
@@ -1826,6 +2110,7 @@ document.getElementById("detail").addEventListener("click",function(e){
   if(b.dataset.close){ show("shoot"); return; }
   if(b.dataset.guide){ guideFrom="detail"; show("guide"); return; }
   var y=window.scrollY;
+  if(b.dataset.tr){ trOpen[b.dataset.tr]=!trOpen[b.dataset.tr]; renderDetail(); window.scrollTo(0,y); return; }
   if(b.dataset.step){ openSteps[b.dataset.step]=!openSteps[b.dataset.step]; renderDetail(); window.scrollTo(0,y); return; }
   if(b.dataset.stepdone){
     var sd=state.steps[openId]||(state.steps[openId]={}); var k=b.dataset.stepdone; sd[k]=!sd[k];
